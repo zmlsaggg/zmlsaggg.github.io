@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T02:07:58.811Z",
+  "updated_at": "2026-12-12T02:08:12.191Z",
   "window_days": 14,
   "repositories": {
     "musicunique": {
@@ -7,15 +7,6 @@
       "forks_count": 0,
       "watchers_count": 0,
       "pushed_at": "2026-12-12T00:07:41Z",
-      "views": null,
-      "clones": null,
-      "traffic_error": "TRAFFIC_TOKEN secret is not configured yet. Repository stars are still collected; Insights will populate after the secret is added."
-    },
-    "FunBun": {
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "watchers_count": 0,
-      "pushed_at": "2026-12-11T00:03:24Z",
       "views": null,
       "clones": null,
       "traffic_error": "TRAFFIC_TOKEN secret is not configured yet. Repository stars are still collected; Insights will populate after the secret is added."
@@ -43,6 +34,42 @@
       "forks_count": 4,
       "watchers_count": 1,
       "pushed_at": "2026-12-11T20:59:37Z",
+      "views": null,
+      "clones": null,
+      "traffic_error": "TRAFFIC_TOKEN secret is not configured yet. Repository stars are still collected; Insights will populate after the secret is added."
+    },
+    "casinotest": {
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "watchers_count": 0,
+      "pushed_at": "2026-12-12T01:19:47Z",
+      "views": null,
+      "clones": null,
+      "traffic_error": "TRAFFIC_TOKEN secret is not configured yet. Repository stars are still collected; Insights will populate after the secret is added."
+    },
+    "proxy-search": {
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "watchers_count": 0,
+      "pushed_at": "2026-11-18T19:25:42Z",
+      "views": null,
+      "clones": null,
+      "traffic_error": "TRAFFIC_TOKEN secret is not configured yet. Repository stars are still collected; Insights will populate after the secret is added."
+    },
+    "gdz-parser": {
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "watchers_count": 0,
+      "pushed_at": "2026-11-18T19:25:45Z",
+      "views": null,
+      "clones": null,
+      "traffic_error": "TRAFFIC_TOKEN secret is not configured yet. Repository stars are still collected; Insights will populate after the secret is added."
+    },
+    "recipe": {
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "watchers_count": 0,
+      "pushed_at": "2026-11-18T19:25:43Z",
       "views": null,
       "clones": null,
       "traffic_error": "TRAFFIC_TOKEN secret is not configured yet. Repository stars are still collected; Insights will populate after the secret is added."
