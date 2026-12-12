@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: site-data
+  group: activity-feed
   cancel-in-progress: false
 
 jobs:
@@ -103,5 +103,10 @@ jobs:
             echo "No new activity."
           else
             git commit -m "chore: refresh GitHub activity feed"
-            git push
+            for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep 2
+          done
           fi
