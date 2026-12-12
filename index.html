@@ -133,7 +133,7 @@ cv.width=box.width*dpr;cv.height=box.height*dpr;cx.setTransform(dpr,0,0,dpr,0,0)
 const bits=Array.from({length:38},()=>({x:box.width*.5+(Math.random()-.5)*100,y:box.height*.35,vx:(Math.random()-.5)*4,vy:-Math.random()*3-1,life:1,size:1+Math.random()*2,rot:Math.random()*6}));
 let frame=0;function tick(){cx.clearRect(0,0,box.width,box.height);for(const p of bits){p.x+=p.vx;p.y+=p.vy;p.vy+=.09;p.life-=.018;p.rot+=.12;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.globalAlpha=Math.max(0,p.life);cx.fillStyle=frame%2?"#bba8ff":"#ffacd0";cx.fillRect(-p.size,-p.size,p.size*2,p.size*2);cx.restore();}frame++;if(frame<58)requestAnimationFrame(tick);else cx.clearRect(0,0,box.width,box.height);}tick();
 }
-async function pollActivity(){try{const r=await fetch("./activity.json?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const data=await r.json();const cutoff=Date.now()-60*60*1000;const recent=(data.events||[]).filter(e=>Date.parse(e.at)>=cutoff);showActivity(recent);}catch{}}
+async function pollActivity(){try{const r=await fetch("./activity.json?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const data=await r.json();const cutoff=Date.now()-60*60*1000;const recent=(data.events||[]).filter(e=>repoNames.includes(e.repo)&&Date.parse(e.at)>=cutoff);showActivity(recent);}catch{}}
 pollActivity();setInterval(pollActivity,30000);
 
 const canvas=document.getElementById("flow"),ctx=canvas.getContext("2d");let w,h,t=0,dpr=Math.min(devicePixelRatio||1,1.6);
