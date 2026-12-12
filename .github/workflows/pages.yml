@@ -3,6 +3,11 @@ name: Deploy portfolio to GitHub Pages
 on:
   push:
     branches: [main]
+    paths:
+      - "index.html"
+      - "assets/**"
+      - "*.css"
+      - "*.js"
   workflow_dispatch:
 
 permissions:
