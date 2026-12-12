@@ -1,6 +1,12 @@
 name: Refresh GitHub traffic stats
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".github/workflows/traffic-stats.yml"
+      - ".github/workflows/activity.yml"
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
