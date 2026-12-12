@@ -9,49 +9,70 @@ permissions:
   contents: write
 
 concurrency:
-  group: traffic-stats
-  cancel-in-progress: true
+  group: site-data
+  cancel-in-progress: false
 
 jobs:
   collect:
     runs-on: ubuntu-latest
     steps:
-      - name: Collect repository traffic
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Collect repository metadata and Insights
         env:
-          GH_TOKEN: ${{ secrets.TRAFFIC_TOKEN || github.token }}
+          TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
         run: |
           node <<'NODE'
           const fs = require('node:fs');
+          const token = process.env.TRAFFIC_TOKEN;
+          if (!token) throw new Error('TRAFFIC_TOKEN secret is missing. Add a token that can read repository traffic for all five public repositories.');
           const repos = ['musicunique', 'FunBun', 'gtasochi', 'aiornot', 'Leksika'];
           const headers = {
             'Accept': 'application/vnd.github+json',
-            'Authorization': `Bearer ${process.env.GH_TOKEN}`,
+            'Authorization': `Bearer ${token}`,
             'X-GitHub-Api-Version': '2022-11-28',
             'User-Agent': 'zmlsaggg-portfolio-stats'
           };
-          const stats = { updated_at: new Date().toISOString(), window_days: 14, repositories: {} };
           async function get(url) {
             const response = await fetch(url, { headers });
-            if (!response.ok) throw new Error(`${response.status} ${url}`);
-            return response.json();
+            const body = await response.text();
+            if (!response.ok) throw new Error(`${response.status} ${response.statusText}: ${body.slice(0, 500)}`);
+            return JSON.parse(body);
           }
+          const stats = { updated_at: new Date().toISOString(), window_days: 14, repositories: {} };
+          let trafficSuccess = 0;
           for (const repo of repos) {
-            const base = `https://api.github.com/repos/zmlsaggg/${repo}/traffic`;
+            const base = `https://api.github.com/repos/zmlsaggg/${repo}`;
+            const metadata = await get(base);
+            const entry = {
+              stargazers_count: metadata.stargazers_count,
+              forks_count: metadata.forks_count,
+              watchers_count: metadata.subscribers_count ?? metadata.watchers_count,
+              pushed_at: metadata.pushed_at,
+              views: null,
+              clones: null,
+              traffic_error: null
+            };
             try {
               const [views, clones] = await Promise.all([
-                get(`${base}/views`),
-                get(`${base}/clones`)
+                get(`${base}/traffic/views`),
+                get(`${base}/traffic/clones`)
               ]);
-              stats.repositories[repo] = {
-                views: { count: views.count, uniques: views.uniques },
-                clones: { count: clones.count, uniques: clones.uniques }
-              };
+              entry.views = { count: views.count, uniques: views.uniques };
+              entry.clones = { count: clones.count, uniques: clones.uniques };
+              trafficSuccess++;
             } catch (error) {
-              console.log(`Traffic unavailable for ${repo}: ${error.message}`);
-              stats.repositories[repo] = { views: null, clones: null };
+              entry.traffic_error = error.message;
+              console.error(`Insights unavailable for ${repo}: ${error.message}`);
             }
+            stats.repositories[repo] = entry;
+          }
+          if (trafficSuccess === 0) {
+            fs.writeFileSync('stats.json', JSON.stringify(stats, null, 2) + '\n');
+            throw new Error('GitHub returned no traffic data for any repository. Check TRAFFIC_TOKEN repository access and Actions logs.');
           }
           fs.writeFileSync('stats.json', JSON.stringify(stats, null, 2) + '\n');
+          console.log(`Traffic data available for ${trafficSuccess}/${repos.length} repositories.`);
           NODE
       - name: Commit updated stats
         run: |
@@ -59,8 +80,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add stats.json
           if git diff --cached --quiet; then
-            echo "Traffic stats unchanged."
+            echo "Stats unchanged."
           else
-            git commit -m "chore: refresh GitHub traffic stats"
+            git commit -m "chore: refresh GitHub stats"
             git push
           fi
