@@ -40,6 +40,11 @@ body.summer:before{background:radial-gradient(ellipse at 50% 100%,#e0a75c20,tran
 [hidden]{display:none!important}
 @media(max-width:650px){.wrap{width:calc(100% - 30px)}header{height:66px}.hero{padding:72px 0 44px}.hero h1{font-size:clamp(52px,13vw,76px)}.grid{grid-template-columns:1fr}.card{min-height:180px;padding:19px}.stats{gap:7px}.stat{padding:11px 9px;display:block}.stat-label{font-size:8px}.stat-value{margin-top:7px;font-size:14px}.toolbar{align-items:flex-start;flex-direction:column}.section-head h2{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}#flow{display:none}}
+
+#activity-toast{position:fixed;z-index:20;left:50%;bottom:24px;transform:translate(-50%,24px);width:min(510px,calc(100% - 28px));padding:17px 19px 16px;border:1px solid #b5a0ff55;border-radius:17px;background:linear-gradient(130deg,#171321f5,#0d0b13f5);box-shadow:0 18px 70px #0009,0 0 35px #a88cff20;backdrop-filter:blur(18px);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;overflow:hidden}
+#activity-toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast-head{display:flex;align-items:center;gap:10px;padding-right:24px}.toast-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#b5a0ff20;color:#d9ceff;font-size:16px}.toast-title{font:10px var(--mono);letter-spacing:1.2px;color:#cbbaff}.toast-close{position:absolute;right:13px;top:11px;border:0;background:transparent;color:#aaa2b7;font-size:19px;cursor:pointer}.toast-body{font-size:13px;line-height:1.55;color:#f4efff;margin:12px 0 4px}.toast-detail{font:10px var(--mono);color:#aaa1b7;line-height:1.65}.toast-progress{position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,#a78bfa,#ff9fc8);transform-origin:left;transform:scaleX(1)}
+#toast-confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 </style>
 </head>
 <body>
@@ -64,7 +69,7 @@ body.summer:before{background:radial-gradient(ellipse at 50% 100%,#e0a75c20,tran
 </div></section></main>
 <footer class="wrap"><span>© <span id="year"></span> ZMLSAGGG</span><a href="https://github.com/zmlsaggg" target="_blank" rel="noreferrer">GITHUB ↗</a></footer>
 <div id="mascot" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34"><path d="M8 17Q4 1 13 9L18 15Q22 14 25 15L31 7Q37 4 34 19Q39 29 28 34H13Q1 30 8 17Z" fill="#d9ceff" stroke="#fff" stroke-width="1.5"/><circle cx="15" cy="23" r="2" fill="#211a30"/><circle cx="26" cy="23" r="2" fill="#211a30"/><path d="M18 28Q21 31 24 28" fill="none" stroke="#211a30" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-<button id="secret" aria-label="Tiny surprise" title="psst">✳</button>
+<button id="secret" aria-label="Tiny surprise" title="psst">✳</button><aside id="activity-toast" role="status" aria-live="polite"><canvas id="toast-confetti"></canvas><div class="toast-head"><span class="toast-icon" id="toast-icon">✦</span><span class="toast-title" id="toast-title">GITHUB ACTIVITY</span></div><button class="toast-close" id="toast-close" aria-label="Close notification">×</button><div class="toast-body" id="toast-body"></div><div class="toast-detail" id="toast-detail"></div><div class="toast-progress" id="toast-progress"></div></aside>
 <script>
 const cards=[...document.querySelectorAll(".card")],grid=document.getElementById("project-grid");
 document.getElementById("year").textContent=new Date().getFullYear();document.getElementById("project-count").textContent=cards.length;
@@ -91,6 +96,42 @@ document.getElementById("total-clones").textContent=trafficRepos?clones.toLocale
 render();
 }catch{document.getElementById("total-views").textContent="OFFLINE";document.getElementById("total-clones").textContent="OFFLINE";}}
 loadStats();
+
+const toast=document.getElementById("activity-toast");let toastTimeout=null,lastActivitySignature="";
+function hideToast(){toast.classList.remove("show");if(toastTimeout)clearTimeout(toastTimeout);}
+document.getElementById("toast-close").addEventListener("click",hideToast);
+function showActivity(events){
+if(!events.length)return;
+const signature=events.map(e=>e.id).sort().join("|");
+if(!signature||signature===lastActivitySignature||localStorage.getItem("portfolio-activity-seen")===signature)return;
+lastActivitySignature=signature;localStorage.setItem("portfolio-activity-seen",signature);
+const groups=[{type:"star",label:"NEW STARS",icon:"★"},{type:"fork",label:"NEW FORKS",icon:"⑂"},{type:"watch",label:"NEW WATCHERS",icon:"◉"}];
+const summaries=[];
+for(const group of groups){
+const list=events.filter(e=>e.type===group.type).sort((a,b)=>b.at.localeCompare(a.at));
+if(!list.length)continue;
+const names=[...new Set(list.map(e=>e.user).filter(Boolean))].slice(0,5);
+const more=Math.max(0,list.length-names.length);
+summaries.push({label:group.label,icon:group.icon,count:list.length,names,more});
+}
+if(!summaries.length)return;
+document.getElementById("toast-icon").textContent=summaries.length===1?summaries[0].icon:"✦";
+document.getElementById("toast-title").textContent=summaries.length===1?summaries[0].label:"GITHUB ACTIVITY";
+document.getElementById("toast-body").textContent=summaries.map(s=>s.count+" "+s.label.toLowerCase()).join("  ·  ");
+document.getElementById("toast-detail").textContent=summaries.map(s=>s.icon+" "+s.names.join(", ")+(s.more?" + "+s.more+" more":"")).join("   /   ");
+const progress=document.getElementById("toast-progress");progress.style.transition="none";progress.style.transform="scaleX(1)";toast.classList.add("show");
+requestAnimationFrame(()=>{progress.style.transition="transform 12s linear";progress.style.transform="scaleX(0)";});
+if(toastTimeout)clearTimeout(toastTimeout);toastTimeout=setTimeout(hideToast,12000);burstConfetti();
+}
+function burstConfetti(){
+const cv=document.getElementById("toast-confetti"),cx=cv.getContext("2d"),box=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+cv.width=box.width*dpr;cv.height=box.height*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+const bits=Array.from({length:38},()=>({x:box.width*.5+(Math.random()-.5)*100,y:box.height*.35,vx:(Math.random()-.5)*4,vy:-Math.random()*3-1,life:1,size:1+Math.random()*2,rot:Math.random()*6}));
+let frame=0;function tick(){cx.clearRect(0,0,box.width,box.height);for(const p of bits){p.x+=p.vx;p.y+=p.vy;p.vy+=.09;p.life-=.018;p.rot+=.12;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.globalAlpha=Math.max(0,p.life);cx.fillStyle=frame%2?"#bba8ff":"#ffacd0";cx.fillRect(-p.size,-p.size,p.size*2,p.size*2);cx.restore();}frame++;if(frame<58)requestAnimationFrame(tick);else cx.clearRect(0,0,box.width,box.height);}tick();
+}
+async function pollActivity(){try{const r=await fetch("./activity.json?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const data=await r.json();const cutoff=Date.now()-60*60*1000;const recent=(data.events||[]).filter(e=>Date.parse(e.at)>=cutoff);showActivity(recent);}catch{}}
+pollActivity();setInterval(pollActivity,30000);
+
 const canvas=document.getElementById("flow"),ctx=canvas.getContext("2d");let w,h,t=0,dpr=Math.min(devicePixelRatio||1,1.6);
 function resize(){w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);}addEventListener("resize",resize);resize();
 function draw(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;ctx.clearRect(0,0,w,h);const cx=w*.52,cy=h*.27;for(let j=0;j<74;j++){const base=(j-36.5)*5.4;ctx.beginPath();for(let x=-30;x<w+30;x+=5){const dx=x-cx,dy=base;const influence=Math.exp(-Math.pow(dx/260,2));const wave=Math.sin(dx*.009+t+j*.055)*8;const bend=Math.sign(dx)*Math.exp(-Math.abs(dx)/240)*Math.sin(t*.7+j*.07)*40;const y=cy+base+wave+bend*influence; if(x===-30)ctx.moveTo(x,y);else ctx.lineTo(x,y);}const alpha=.06+.045*(.5+.5*Math.sin(j*.13+t*.4));ctx.strokeStyle=j%7===0?"rgba(255,139,187,"+alpha+")":"rgba(188,166,255,"+alpha+")";ctx.lineWidth=j%7===0?1.3:.8;ctx.stroke();}t+=.009;requestAnimationFrame(draw);}draw();
