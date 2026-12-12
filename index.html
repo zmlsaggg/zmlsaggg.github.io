@@ -73,9 +73,24 @@ function render(){const mode=document.getElementById("sort").value;const shown=c
 document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;currentFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render();});
 document.getElementById("sort").addEventListener("change",render);
 const repoNames=cards.map(c=>c.dataset.repo);
-async function loadStars(){const results=await Promise.all(repoNames.map(async name=>{try{const r=await fetch("https://api.github.com/repos/zmlsaggg/"+encodeURIComponent(name));if(!r.ok)throw Error(r.status);const d=await r.json();repoData[name]=d;const card=cards.find(c=>c.dataset.repo===name);card.querySelector(".stars").textContent=Number(d.stargazers_count||0).toLocaleString();return d;}catch{return null;}}));const total=results.filter(Boolean).reduce((s,d)=>s+(d.stargazers_count||0),0);document.getElementById("total-stars").textContent=total.toLocaleString();render();}
-async function loadTraffic(){try{const r=await fetch("./stats.json?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const data=await r.json();const values=Object.values(data.repositories||{});const views=values.reduce((s,x)=>s+(x.views?.uniques||0),0),clones=values.reduce((s,x)=>s+(x.clones?.uniques||0),0);if(data.updated_at){document.getElementById("total-views").textContent=views.toLocaleString();document.getElementById("total-clones").textContent=clones.toLocaleString();}}catch{}}
-loadStars();loadTraffic();
+async function loadStats(){try{
+const r=await fetch("./stats.json?"+Date.now(),{cache:"no-store"});
+if(!r.ok)throw Error("stats unavailable");
+const data=await r.json();let stars=0,starRepos=0,views=0,clones=0,trafficRepos=0;
+for(const name of repoNames){const item=data.repositories?.[name];if(!item)continue;
+if(Number.isFinite(item.stargazers_count)){stars+=item.stargazers_count;starRepos++;}
+const card=cards.find(c=>c.dataset.repo===name);
+if(card)card.querySelector(".stars").textContent=Number.isFinite(item.stargazers_count)?item.stargazers_count.toLocaleString():"—";
+repoData[name]={stargazers_count:item.stargazers_count||0,forks_count:item.forks_count||0,pushed_at:item.pushed_at||""};
+if(item.views&&Number.isFinite(item.views.uniques)&&item.clones&&Number.isFinite(item.clones.uniques)){views+=item.views.uniques;clones+=item.clones.uniques;trafficRepos++;}
+}
+document.getElementById("total-stars").textContent=starRepos?stars.toLocaleString():"—";
+document.getElementById("total-stars").title=starRepos+" of "+repoNames.length+" repositories";
+document.getElementById("total-views").textContent=trafficRepos?views.toLocaleString():"TOKEN";
+document.getElementById("total-clones").textContent=trafficRepos?clones.toLocaleString():"TOKEN";
+render();
+}catch{document.getElementById("total-views").textContent="OFFLINE";document.getElementById("total-clones").textContent="OFFLINE";}}
+loadStats();
 const canvas=document.getElementById("flow"),ctx=canvas.getContext("2d");let w,h,t=0,dpr=Math.min(devicePixelRatio||1,1.6);
 function resize(){w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);}addEventListener("resize",resize);resize();
 function draw(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;ctx.clearRect(0,0,w,h);const cx=w*.52,cy=h*.27;for(let j=0;j<74;j++){const base=(j-36.5)*5.4;ctx.beginPath();for(let x=-30;x<w+30;x+=5){const dx=x-cx,dy=base;const influence=Math.exp(-Math.pow(dx/260,2));const wave=Math.sin(dx*.009+t+j*.055)*8;const bend=Math.sign(dx)*Math.exp(-Math.abs(dx)/240)*Math.sin(t*.7+j*.07)*40;const y=cy+base+wave+bend*influence; if(x===-30)ctx.moveTo(x,y);else ctx.lineTo(x,y);}const alpha=.06+.045*(.5+.5*Math.sin(j*.13+t*.4));ctx.strokeStyle=j%7===0?"rgba(255,139,187,"+alpha+")":"rgba(188,166,255,"+alpha+")";ctx.lineWidth=j%7===0?1.3:.8;ctx.stroke();}t+=.009;requestAnimationFrame(draw);}draw();
