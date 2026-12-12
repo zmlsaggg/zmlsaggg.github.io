@@ -106,7 +106,7 @@ jobs:
           else
             git commit -m "chore: refresh GitHub activity feed"
             for attempt in 1 2 3; do
-            git pull --rebase origin main
+            git pull --rebase -X theirs origin main
             if git push; then break; fi
             if [ "$attempt" -eq 3 ]; then exit 1; fi
             sleep 2
