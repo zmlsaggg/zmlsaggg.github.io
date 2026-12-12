@@ -30,7 +30,7 @@ jobs:
         run: |
           node <<'NODE'
           import fs from 'node:fs';
-          const repos = ['musicunique', 'gtasochi', 'aiornot', 'Leksika', 'casinotest', 'proxy-search', 'gdz-parser', 'recipe'];
+          const repos = ['musicunique', 'gtasochi', 'aiornot', 'Leksika', 'casinotest', 'proxy-search', 'gdz-parser', 'recipe', 'RHCP', 'moba1v1', 'state-sandbox', 'FunBun'];
           const headers = {
             'Accept': 'application/vnd.github+json',
             'Authorization': `Bearer ${process.env.GH_TOKEN}`,
