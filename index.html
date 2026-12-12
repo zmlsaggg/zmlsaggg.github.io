@@ -1,142 +1,66 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#09090d">
-  <meta name="description" content="zmlsaggg — independent developer building games, tools and experimental software. Explore selected projects, open-source work and experiments.">
-  <meta name="keywords" content="zmlsaggg, indie developer, open source, game development, software engineering, GitHub projects">
-  <meta name="author" content="zmlsaggg">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="zmlsaggg — Independent Developer">
-  <meta property="og:description" content="Building digital things with character. Games, tools, experiments and open-source software.">
-  <meta property="og:url" content="https://zmlsaggg.github.io/">
-  <meta name="twitter:card" content="summary">
-  <title>zmlsaggg — Independent Developer</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%239b7cff'/%3E%3Cpath d='M17 20h30v7L27 43h20v7H17v-7l20-16H17z' fill='white'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{color-scheme:dark;--bg:#09090d;--panel:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--muted:#92919f;--text:#f4f1fb;--purple:#a58aff;--pink:#ff8fbd;--cyan:#83d9e8;--mono:"DM Mono",monospace;--sans:"Manrope",sans-serif}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 12% 4%,rgba(128,91,255,.18),transparent 34%),radial-gradient(ellipse at 88% 22%,rgba(255,111,169,.105),transparent 29%),radial-gradient(ellipse at 50% 100%,rgba(76,174,197,.08),transparent 35%)}
-    body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
-    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07)}
-    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.7px}.brand-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(140deg,#b59aff,#7254e8);box-shadow:0 5px 25px #9b7cff44;font-size:18px}
-    .navlinks{display:flex;align-items:center;gap:28px;color:#b6b3c1;font-size:13px}.navlinks a:hover{color:white}.github-link{padding:10px 15px;border:1px solid var(--line);border-radius:999px;background:#ffffff08;color:#fff}
-    .hero{padding:105px 0 74px;position:relative}.eyebrow,.mono{font-family:var(--mono);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#b9a7ff}
-    .eyebrow{display:flex;align-items:center;gap:10px}.pulse{width:7px;height:7px;background:#8be0b2;border-radius:50%;box-shadow:0 0 14px #8be0b2}
-    h1{font-size:clamp(54px,9vw,108px);line-height:.98;letter-spacing:-.085em;margin:24px 0 22px;font-weight:800;max-width:900px}
-    .gradient{background:linear-gradient(100deg,#fff 5%,#c9b9ff 48%,#ffacd0 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .hero-copy{font-size:clamp(16px,2vw,19px);line-height:1.75;color:#aaa7b5;max-width:590px;margin:0}
-    .hero-bottom{display:flex;align-items:center;gap:14px;margin-top:34px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:13px;font-size:13px;font-weight:700;transition:transform .2s,box-shadow .2s}.button:hover{transform:translateY(-3px)}.button-primary{background:linear-gradient(110deg,#b29aff,#8b70ef);color:#110d1b;box-shadow:0 8px 28px #9777ff35}.button-quiet{border:1px solid var(--line);background:#ffffff07;color:#eee}
-    .hero-orbit{position:absolute;right:5%;top:100px;width:230px;height:230px;border:1px solid #b49bff22;border-radius:50%;pointer-events:none}.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border:1px solid #b49bff22;border-radius:50%;inset:25px}.hero-orbit:after{inset:55px;background:radial-gradient(circle,#a58aff22,transparent 70%);box-shadow:0 0 75px #a58aff12}.orbit-dot{position:absolute;top:31px;right:36px;width:9px;height:9px;background:#ff9ec7;border-radius:50%;box-shadow:0 0 20px #ff9ec7}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 100px}.stat{padding:20px 22px;border:1px solid var(--line);background:linear-gradient(140deg,#ffffff0a,#ffffff03);border-radius:17px;backdrop-filter:blur(16px)}.stat strong{display:block;font-size:25px;letter-spacing:-1px}.stat span{font:10px var(--mono);letter-spacing:1.1px;color:var(--muted);text-transform:uppercase}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}.section-kicker{font:10px var(--mono);letter-spacing:1.8px;color:#b29aff;text-transform:uppercase}.section-head h2{font-size:clamp(30px,5vw,43px);letter-spacing:-2.5px;margin:9px 0 0}.section-note{font-size:12px;color:var(--muted)}
-    .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}.filter{border:1px solid var(--line);background:#ffffff05;color:#aaa7b5;padding:8px 13px;border-radius:999px;font:11px var(--mono);cursor:pointer;transition:.2s}.filter:hover,.filter.active{background:#a58aff1c;border-color:#a58aff66;color:#e5dcff}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{--accent:#a58aff;position:relative;min-height:258px;padding:25px;border:1px solid var(--line);border-radius:21px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.022));overflow:hidden;transition:transform .25s,border-color .25s,background .25s;isolation:isolate}.card:before{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-90px;top:-105px;border-radius:50%;background:var(--accent);filter:blur(100px);opacity:.17;transition:opacity .25s}.card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--accent),transparent 48%);background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.03))}.card:hover:before{opacity:.3}
-    .card-top{display:flex;align-items:center;justify-content:space-between}.project-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent),transparent 86%);border:1px solid color-mix(in srgb,var(--accent),transparent 75%);font-size:19px}.card-index{font:10px var(--mono);color:#777482}.card h3{font-size:23px;letter-spacing:-1px;margin:23px 0 8px}.card p{font-size:13px;line-height:1.7;color:#a6a3b1;max-width:470px;margin:0;min-height:44px}.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font:9px var(--mono);color:#bcb8c9;padding:5px 8px;border:1px solid #ffffff13;border-radius:6px;background:#ffffff05}.card-actions{display:flex;gap:12px;white-space:nowrap}.card-actions a{font-size:11px;font-weight:700;color:#e5dcff}.card-actions a:hover{color:white}.arrow{color:var(--accent);margin-left:3px}
-    .loading,.empty{grid-column:1/-1;padding:42px;border:1px dashed #ffffff20;border-radius:18px;text-align:center;color:var(--muted);font:12px var(--mono)}
-    .about{margin:100px 0 90px;display:grid;grid-template-columns:1fr 1.15fr;gap:50px;align-items:center}.about h2{font-size:clamp(32px,5vw,48px);letter-spacing:-3px;line-height:1.05;margin:12px 0}.about p{font-size:14px;line-height:1.9;color:#aaa7b5;margin:0}.about-panel{border:1px solid var(--line);border-radius:20px;padding:24px;background:linear-gradient(135deg,#a58aff0e,#ffffff04)}.stack-title{font:10px var(--mono);letter-spacing:1.5px;color:#b9a7ff;margin-bottom:17px}.stack{display:flex;flex-wrap:wrap;gap:9px}.stack span{padding:9px 12px;border:1px solid #ffffff12;background:#ffffff06;border-radius:9px;font-size:11px;color:#d4d0dc}
-    .footer{border-top:1px solid #ffffff10;padding:26px 0 34px;display:flex;justify-content:space-between;gap:16px;align-items:center;color:#777482;font:10px var(--mono);letter-spacing:.5px}.footer a{color:#c4b5fd}.footer-right{display:flex;gap:18px}
-    .reveal{opacity:0;transform:translateY(16px);transition:opacity .65s,transform .65s}.reveal.visible{opacity:1;transform:none}
-    @media(max-width:760px){.hero{padding:78px 0 56px}.hero-orbit{opacity:.45;right:-95px;top:45px;transform:scale(.7)}.stats{margin-bottom:75px}.about{grid-template-columns:1fr;gap:25px;margin:75px 0}.navlinks{gap:14px}.navlinks a:not(.github-link){display:none}}
-    @media(max-width:600px){.wrap{width:min(100% - 30px,1160px)}.nav{height:70px}.hero{padding-top:68px}h1{font-size:58px}.stats{gap:7px}.stat{padding:15px 12px}.stat strong{font-size:21px}.stat span{font-size:8px;letter-spacing:.6px}.grid{grid-template-columns:1fr}.card{min-height:245px;padding:21px}.section-head{align-items:start;flex-direction:column}.section-note{display:none}.footer{align-items:flex-start;flex-direction:column}.footer-right{gap:15px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<meta name="description" content="zmlsaggg — independent developer. Games, software and experiments.">
+<meta property="og:title" content="zmlsaggg — Projects">
+<meta property="og:description" content="Games, software and experiments.">
+<meta property="og:url" content="https://zmlsaggg.github.io/">
+<meta name="twitter:card" content="summary">
+<title>zmlsaggg — Projects</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%239b7cff'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='42' font-family='Arial' fill='white'%3Ez%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#09090d;--panel:#111117;--line:#ffffff13;--muted:#92909e;--text:#f5f2fb;--purple:#aa91ff;--sans:Manrope,sans-serif;--mono:"DM Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#7654d52b,transparent 36%),radial-gradient(ellipse at 90% 15%,#d65b9820,transparent 30%),var(--bg);color:var(--text);font-family:var(--sans)}
+a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-size:17px;font-weight:800;letter-spacing:-.7px}.brand b{color:var(--purple)}.github{font:11px var(--mono);color:#c8c2d4;border:1px solid var(--line);padding:10px 14px;border-radius:99px;transition:.2s}.github:hover{border-color:#aa91ff88;color:white}
+.hero{padding:90px 0 55px}.eyebrow{font:10px var(--mono);letter-spacing:2px;color:#b8a5ff;text-transform:uppercase}.hero h1{font-size:clamp(52px,9vw,92px);line-height:.98;letter-spacing:-.085em;margin:19px 0 15px}.gradient{background:linear-gradient(100deg,#fff,#c8b8ff 55%,#ffafd0);background-clip:text;color:transparent}.hero p{margin:0;color:#a6a2b1;font-size:15px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:10px 0 22px}.section-head h2{font-size:25px;letter-spacing:-1.2px;margin:0}.count{font:10px var(--mono);color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filter{cursor:pointer;border:1px solid var(--line);background:#ffffff06;color:#aaa6b5;padding:8px 13px;border-radius:99px;font:10px var(--mono);transition:.2s}.filter:hover,.filter.active{color:#e8ddff;background:#aa91ff1b;border-color:#aa91ff66}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{--accent:#aa91ff;position:relative;min-height:205px;padding:23px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#ffffff0c,#ffffff03);overflow:hidden;transition:transform .22s,border-color .22s}.card:after{content:"";position:absolute;width:170px;height:170px;right:-95px;top:-105px;border-radius:50%;background:var(--accent);filter:blur(75px);opacity:.2;pointer-events:none}.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent),transparent 45%)}
+.card-top{display:flex;justify-content:space-between;align-items:center}.icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--accent),transparent 86%);border:1px solid color-mix(in srgb,var(--accent),transparent 72%);font-size:19px}.type{font:9px var(--mono);letter-spacing:1px;color:#898594;text-transform:uppercase}
+.card h3{font-size:21px;letter-spacing:-.8px;margin:20px 0 7px}.card p{font-size:12px;line-height:1.65;color:#a6a2b0;margin:0;max-width:470px;min-height:40px}.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:17px}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font:9px var(--mono);color:#bdb8c9;padding:5px 7px;border:1px solid #ffffff12;border-radius:6px}.source{font:10px var(--mono);color:#d8ccff;white-space:nowrap}.source:hover{color:white}
+footer{margin-top:75px;padding:22px 0 30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#777482;font:10px var(--mono)}footer a{color:#c7b6ff}
+@media(max-width:620px){.wrap{width:calc(100% - 30px)}.hero{padding:68px 0 45px}.grid{grid-template-columns:1fr}.card{min-height:190px;padding:20px}.section-head h2{font-size:22px}.count{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <header class="wrap nav">
-    <a class="brand" href="#" aria-label="zmlsaggg home"><span class="brand-mark">z</span><span>zmlsaggg<span style="color:#a58aff">.</span></span></a>
-    <nav class="navlinks" aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About</a><a class="github-link" href="https://github.com/zmlsaggg" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
-  </header>
-  <main class="wrap">
-    <section class="hero">
-      <div class="hero-orbit"><span class="orbit-dot"></span></div>
-      <div class="eyebrow"><span class="pulse"></span> INDEPENDENT DEVELOPER · OPEN SOURCE</div>
-      <h1>Building things<br><span class="gradient">with character.</span></h1>
-      <p class="hero-copy">I turn ideas into digital experiences — from ambitious game worlds and useful tools to experiments that probably shouldn't work (but do).</p>
-      <div class="hero-bottom"><a class="button button-primary" href="#projects">Explore projects <span>↓</span></a><a class="button button-quiet" href="https://github.com/zmlsaggg" target="_blank" rel="noreferrer">View GitHub ↗</a></div>
-    </section>
-    <section class="stats reveal" aria-label="GitHub statistics">
-      <div class="stat"><strong id="repo-count">—</strong><span>Public repositories</span></div>
-      <div class="stat"><strong id="star-count">—</strong><span>Stars collected</span></div>
-      <div class="stat"><strong id="year-count">2026</strong><span>Building since</span></div>
-    </section>
-    <section id="projects" class="reveal">
-      <div class="section-head"><div><div class="section-kicker">01 / Selected work</div><h2>Things I've built<span class="gradient">.</span></h2></div><div class="section-note" id="project-status">Loading projects from GitHub…</div></div>
-      <div class="filters" id="filters">
-        <button class="filter active" data-filter="all">ALL WORK</button><button class="filter" data-filter="games">GAMES</button><button class="filter" data-filter="software">SOFTWARE</button><button class="filter" data-filter="web">WEB & TOOLS</button>
-      </div>
-      <div class="grid" id="project-grid"><div class="loading">CONNECTING TO GITHUB API…</div></div>
-    </section>
-    <section id="about" class="about reveal">
-      <div><div class="section-kicker">02 / The person behind the commits</div><h2>Curiosity first.<br><span class="gradient">Execution always.</span></h2><p>Independent developer exploring the intersection of software, games and the web. I like ambitious ideas, practical engineering and products with a distinct identity. Most projects start with a simple question: what if?</p></div>
-      <div class="about-panel"><div class="stack-title">CURRENTLY EXPLORING</div><div class="stack"><span>TypeScript</span><span>JavaScript</span><span>C++</span><span>WebGL</span><span>Three.js</span><span>Vite</span><span>Node.js</span><span>Game systems</span><span>AI experiments</span><span>Open source</span></div></div>
-    </section>
-  </main>
-  <footer class="wrap footer"><span>© <span id="year"></span> ZMLSAGGG · MADE ON THE INTERNET</span><div class="footer-right"><a href="https://github.com/zmlsaggg" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="#top">BACK TO TOP ↑</a></div></footer>
-  <script>
-    const USER = "zmlsaggg";
-    const curated = {
-      musicunique:{title:"MusicUnique",category:"web",icon:"♫",accent:"#c49aff",description:"A music discovery engine that looks beyond charts and catalogues to find hidden gems — and tell the overplayed from the overlooked.",tags:["JavaScript","Music discovery","Web"]},
-      vynar:{title:"VYNAR",category:"games",icon:"✦",accent:"#8c9cff",description:"An online multiplayer arena built around distinct heroes, tactical combat, evolving objectives and a world designed for competitive play.",tags:["TypeScript","Babylon.js","Multiplayer"]},
-      peepcase-backend:{title:"PEEPCASE",category:"software",icon:"♡",accent:"#ff91bd",description:"A provably-fair gaming platform with server-authoritative game logic, inventory, case openings and transparent verification.",tags:["Node.js","PostgreSQL","Provably fair"]},
-      funbun:{title:"FunBun",category:"software",icon:"◈",accent:"#9cafff",description:"A Counter-Strike 2 client modification project focused on modern game integration, feature engineering and a custom in-game interface.",tags:["C++","CMake","Game tooling"]},
-      gtasochi:{title:"Grand Theft Sochi",category:"games",icon:"⌁",accent:"#f0b879",description:"A browser-based open-world experiment bringing a playful 3D take on Sochi to life with real-world map and elevation data.",tags:["Three.js","TypeScript","Open world"]},
-      aiornot:{title:"AI or Not",category:"web",icon:"◎",accent:"#83d9e8",description:"A lightweight code-analysis experiment exploring patterns, signals and the limits of AI-generated code detection.",tags:["JavaScript","Analysis","Developer tools"]},
-      leksika:{title:"Leksika",category:"software",icon:"⌘",accent:"#b3a0ff",description:"A developer-focused software project built with an emphasis on practical tooling, maintainability and a clean workflow.",tags:["Open source","Tooling"]},
-      openprogram:{title:"OpenProgram",category:"software",icon:"⌬",accent:"#8bd9b0",description:"An open-source software project exploring accessible, flexible tools and useful developer workflows.",tags:["Open source","Software"]}
-    };
-    const fallbackOrder = ["musicunique","vynar","peepcase-backend","funbun","gtasochi","aiornot","leksika","openprogram"];
-    let projects = [];
-    const grid = document.getElementById("project-grid");
-    const status = document.getElementById("project-status");
-    const fmt = n => new Intl.NumberFormat("en").format(n || 0);
-    function makeCard(repo,index){
-      const key=repo.name.toLowerCase(), info=curated[key]||{};
-      const title=info.title||repo.name.replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase());
-      const desc=info.description||repo.description||"An open-source experiment. Explore the repository to learn more.";
-      const tags=(info.tags||[repo.language, ...(repo.topics||[]).slice(0,2)].filter(Boolean)).slice(0,3);
-      const accent=info.accent||"#a58aff", icon=info.icon||"✳";
-      const demo=repo.homepage&&/^https?:\/\//i.test(repo.homepage)?'<a href="'+escapeAttr(repo.homepage)+'" target="_blank" rel="noreferrer">LIVE DEMO ↗</a>':"";
-      return '<article class="card" style="--accent:'+accent+'"><div class="card-top"><span class="project-icon">'+icon+'</span><span class="card-index">PROJECT / '+String(index+1).padStart(2,"0")+'</span></div><h3>'+escapeHtml(title)+'</h3><p>'+escapeHtml(desc)+'</p><div class="card-bottom"><div class="tags">'+tags.map(t=>'<span class="tag">'+escapeHtml(t)+'</span>').join("")+'</div><div class="card-actions">'+demo+'<a href="'+escapeAttr(repo.html_url)+'" target="_blank" rel="noreferrer">SOURCE <span class="arrow">↗</span></a></div></div></article>';
-    }
-    function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-    function escapeAttr(s){return escapeHtml(s);}
-    function render(filter="all"){
-      const list=projects.filter(p=>filter==="all"||(curated[p.name.toLowerCase()]?.category||"software")===filter);
-      grid.innerHTML=list.length?list.map((p,i)=>makeCard(p,i)).join(""):'<div class="empty">NO PROJECTS IN THIS CATEGORY YET.</div>';
-    }
-    document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render(b.dataset.filter);});
-    async function loadProjects(){
-      try{
-        const res=await fetch("https://api.github.com/users/"+USER+"/repos?per_page=100&sort=updated",{headers:{Accept:"application/vnd.github+json"}});
-        if(!res.ok)throw new Error("GitHub API "+res.status);
-        const repos=await res.json();
-        const usable=repos.filter(r=>!r.fork&&!r.archived&&r.name!=="zmlsaggg.github.io"&&r.name!=="homebrew-leksika"&&r.name!=="scoop-leksika"&&r.name!=="OpenProgram-1");
-        const byName=new Map(usable.map(r=>[r.name.toLowerCase(),r]));
-        projects=fallbackOrder.map(k=>byName.get(k)).filter(Boolean);
-        const featured=new Set(fallbackOrder);
-        const others=usable.filter(r=>!featured.has(r.name.toLowerCase())).sort((a,b)=>(b.stargazers_count||0)-(a.stargazers_count||0));
-        projects=[...projects,...others].slice(0,16);
-        document.getElementById("repo-count").textContent=fmt(usable.length);
-        document.getElementById("star-count").textContent=fmt(usable.reduce((n,r)=>n+(r.stargazers_count||0),0));
-        status.textContent=projects.length+" PROJECTS · LIVE FROM GITHUB";
-      }catch(err){
-        projects=fallbackOrder.map((k,i)=>({name:k,html_url:"https://github.com/"+USER+"/"+k,language:"Open source",topics:[],stargazers_count:0,homepage:null}));
-        document.getElementById("repo-count").textContent="8+";
-        document.getElementById("star-count").textContent="—";
-        status.textContent="FEATURED PROJECTS · API FALLBACK";
-      }
-      render();
-    }
-    document.getElementById("year").textContent=new Date().getFullYear();
-    const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target);}}),{threshold:.08});
-    document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-    loadProjects();
-  </script>
+<header class="wrap"><a class="brand" href="/">zmlsaggg<b>.</b></a><a class="github" href="https://github.com/zmlsaggg" target="_blank" rel="noreferrer">GITHUB ↗</a></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">INDEPENDENT DEVELOPER</div><h1>Selected <span class="gradient">projects.</span></h1><p>Games, software & experiments.</p></section>
+<section id="projects">
+<div class="section-head"><h2>Projects</h2><span class="count">OPEN SOURCE · <span id="project-count">7</span></span></div>
+<div class="filters" id="filters">
+<button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="games">GAMES</button><button class="filter" data-filter="software">SOFTWARE</button><button class="filter" data-filter="web">WEB</button>
+</div>
+<div class="grid" id="project-grid">
+<article class="card" data-category="web" style="--accent:#c49aff"><div class="card-top"><span class="icon">♫</span><span class="type">WEB · MUSIC</span></div><h3>MusicUnique</h3><p>Find hidden music gems beyond the charts.</p><div class="bottom"><div class="tags"><span class="tag">JavaScript</span><span class="tag">Discovery</span></div><a class="source" href="https://github.com/zmlsaggg/musicunique" target="_blank" rel="noreferrer">SOURCE ↗</a></div></article>
+<article class="card" data-category="games" style="--accent:#8c9cff"><div class="card-top"><span class="icon">✦</span><span class="type">GAME</span></div><h3>VYNAR</h3><p>Multiplayer hero arena with tactical combat.</p><div class="bottom"><div class="tags"><span class="tag">TypeScript</span><span class="tag">Babylon.js</span></div><a class="source" href="https://github.com/zmlsaggg/Vynar" target="_blank" rel="noreferrer">SOURCE ↗</a></div></article>
+<article class="card" data-category="software" style="--accent:#ff91bd"><div class="card-top"><span class="icon">♡</span><span class="type">SOFTWARE</span></div><h3>PEEPCASE</h3><p>Provably fair gaming platform and backend.</p><div class="bottom"><div class="tags"><span class="tag">Node.js</span><span class="tag">PostgreSQL</span></div><a class="source" href="https://github.com/zmlsaggg/peepcase-backend" target="_blank" rel="noreferrer">SOURCE ↗</a></div></article>
+<article class="card" data-category="software" style="--accent:#9cafff"><div class="card-top"><span class="icon">◈</span><span class="type">SOFTWARE</span></div><h3>FunBun</h3><p>Counter-Strike 2 client modification project.</p><div class="bottom"><div class="tags"><span class="tag">C++</span><span class="tag">Game tooling</span></div><a class="source" href="https://github.com/zmlsaggg/FunBun" target="_blank" rel="noreferrer">SOURCE ↗</a></div></article>
+<article class="card" data-category="games" style="--accent:#f0b879"><div class="card-top"><span class="icon">⌁</span><span class="type">GAME</span></div><h3>Grand Theft Sochi</h3><p>A 3D open-world experiment set in Sochi.</p><div class="bottom"><div class="tags"><span class="tag">Three.js</span><span class="tag">TypeScript</span></div><a class="source" href="https://github.com/zmlsaggg/gtasochi" target="_blank" rel="noreferrer">SOURCE ↗</a></div></article>
+<article class="card" data-category="web" style="--accent:#83d9e8"><div class="card-top"><span class="icon">◎</span><span class="type">WEB · TOOL</span></div><h3>AI or Not</h3><p>A lightweight experiment in code analysis.</p><div class="bottom"><div class="tags"><span class="tag">JavaScript</span><span class="tag">Analysis</span></div><a class="source" href="https://github.com/zmlsaggg/aiornot" target="_blank" rel="noreferrer">SOURCE ↗</a></div></article>
+<article class="card" data-category="software" style="--accent:#b3a0ff"><div class="card-top"><span class="icon">⌘</span><span class="type">SOFTWARE</span></div><h3>Leksika</h3><p>Developer tooling and open-source utilities.</p><div class="bottom"><div class="tags"><span class="tag">Tooling</span><span class="tag">Open source</span></div><a class="source" href="https://github.com/zmlsaggg/Leksika" target="_blank" rel="noreferrer">SOURCE ↗</a></div></article>
+</div>
+</section>
+</main>
+<footer class="wrap"><span>© <span id="year"></span> ZMLSAGGG</span><a href="https://github.com/zmlsaggg" target="_blank" rel="noreferrer">GITHUB ↗</a></footer>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+const cards=[...document.querySelectorAll(".card")];
+document.getElementById("project-count").textContent=cards.length;
+document.getElementById("filters").addEventListener("click",event=>{
+ const button=event.target.closest("button[data-filter]");if(!button)return;
+ document.querySelectorAll(".filter").forEach(item=>item.classList.toggle("active",item===button));
+ cards.forEach(card=>card.hidden=button.dataset.filter!=="all"&&card.dataset.category!==button.dataset.filter);
+});
+</script>
 </body>
 </html>
