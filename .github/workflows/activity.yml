@@ -72,17 +72,15 @@ jobs:
             const starIds = stars ? stars.map(x => `${x.user.login}:${x.starred_at}`) : (previous?.stars || []);
             const forkIds = forks ? forks.map(x => x.full_name) : (previous?.forks || []);
             const watcherIds = watchers ? watchers.map(x => x.login) : (previous?.watchers || []);
-            if (previous?.stars_initialized) {
-              if (stars) for (const star of stars) {
-                const id = `${star.user.login}:${star.starred_at}`;
-                if (!previous.stars.includes(id)) events.push({ id: `${repo}:star:${id}`, type: 'star', repo, user: star.user.login, at: star.starred_at || now });
-              }
-              if (previous?.forks_initialized && forks) for (const fork of forks) {
-                if (!previous.forks.includes(fork.full_name)) events.push({ id: `${repo}:fork:${fork.full_name}`, type: 'fork', repo, user: fork.owner.login, at: fork.created_at || now });
-              }
-              if (previous?.watchers_initialized && watchers) for (const watcher of watchers) {
-                if (!previous.watchers.includes(watcher.login)) events.push({ id: `${repo}:watch:${watcher.login}:${now}`, type: 'watch', repo, user: watcher.login, at: now });
-              }
+            if (previous?.stars_initialized && stars) for (const star of stars) {
+              const id = `${star.user.login}:${star.starred_at}`;
+              if (!previous.stars.includes(id)) events.push({ id: `${repo}:star:${id}`, type: 'star', repo, user: star.user.login, at: star.starred_at || now });
+            }
+            if (previous?.forks_initialized && forks) for (const fork of forks) {
+              if (!previous.forks.includes(fork.full_name)) events.push({ id: `${repo}:fork:${fork.full_name}`, type: 'fork', repo, user: fork.owner.login, at: fork.created_at || now });
+            }
+            if (previous?.watchers_initialized && watchers) for (const watcher of watchers) {
+              if (!previous.watchers.includes(watcher.login)) events.push({ id: `${repo}:watch:${watcher.login}:${now}`, type: 'watch', repo, user: watcher.login, at: now });
             }
             nextState.repositories[repo] = {
               stars: starIds, forks: forkIds, watchers: watcherIds,
