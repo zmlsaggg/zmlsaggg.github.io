@@ -1,6 +1,12 @@
 name: Track GitHub activity
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".github/workflows/traffic-stats.yml"
+      - ".github/workflows/activity.yml"
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
