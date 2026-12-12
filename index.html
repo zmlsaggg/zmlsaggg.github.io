@@ -52,7 +52,7 @@ body.summer:before{background:radial-gradient(ellipse at 50% 100%,#e0a75c20,tran
 <header class="wrap"><a class="brand" href="/">zmlsaggg<b>.</b></a><a class="github" href="https://github.com/zmlsaggg" target="_blank" rel="noreferrer">GITHUB ↗</a></header>
 <main class="wrap">
 
-<section id="projects">
+<section id="projects" aria-label="My projects">
 <div class="section-head"><h2>My projects <span>✅</span></h2><span class="count"><span id="project-count">5</span> REPOSITORIES</span></div>
 <div class="stats" aria-label="GitHub project statistics">
 <div class="stat"><span class="stat-label">TOTAL STARS</span><span class="stat-value" id="total-stars">—</span></div>
@@ -90,9 +90,9 @@ repoData[name]={stargazers_count:item.stargazers_count||0,forks_count:item.forks
 if(item.views&&Number.isFinite(item.views.uniques)&&item.clones&&Number.isFinite(item.clones.uniques)){views+=item.views.uniques;clones+=item.clones.uniques;trafficRepos++;}
 }
 document.getElementById("total-stars").textContent=starRepos?stars.toLocaleString():"—";
-document.getElementById("total-stars").title=starRepos+" of "+repoNames.length+" repositories";
-document.getElementById("total-views").textContent=trafficRepos?views.toLocaleString():"TOKEN";
-document.getElementById("total-clones").textContent=trafficRepos?clones.toLocaleString():"TOKEN";
+document.getElementById("total-stars").title=starRepos+" of "+repoNames.length+" repositories";document.getElementById("total-views").title="Add TRAFFIC_TOKEN to show the last 14 days of GitHub Insights.";document.getElementById("total-clones").title="Add TRAFFIC_TOKEN to show the last 14 days of GitHub Insights.";
+document.getElementById("total-views").textContent=trafficRepos?views.toLocaleString():"ADD TOKEN";
+document.getElementById("total-clones").textContent=trafficRepos?clones.toLocaleString():"ADD TOKEN";
 render();
 }catch{document.getElementById("total-views").textContent="OFFLINE";document.getElementById("total-clones").textContent="OFFLINE";}}
 loadStats();
