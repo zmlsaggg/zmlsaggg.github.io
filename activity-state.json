@@ -3,22 +3,34 @@
     "musicunique": {
       "stars": [],
       "forks": [],
-      "watchers": []
+      "watchers": [],
+      "stars_initialized": false,
+      "forks_initialized": true,
+      "watchers_initialized": false
     },
     "FunBun": {
       "stars": [],
       "forks": [],
-      "watchers": []
+      "watchers": [],
+      "stars_initialized": false,
+      "forks_initialized": true,
+      "watchers_initialized": false
     },
     "gtasochi": {
       "stars": [],
       "forks": [],
-      "watchers": []
+      "watchers": [],
+      "stars_initialized": false,
+      "forks_initialized": true,
+      "watchers_initialized": false
     },
     "aiornot": {
       "stars": [],
       "forks": [],
-      "watchers": []
+      "watchers": [],
+      "stars_initialized": false,
+      "forks_initialized": true,
+      "watchers_initialized": false
     },
     "Leksika": {
       "stars": [],
@@ -28,7 +40,10 @@
         "fullstackivanhzz/Leksika",
         "startgameauthor/Leksika"
       ],
-      "watchers": []
+      "watchers": [],
+      "stars_initialized": false,
+      "forks_initialized": true,
+      "watchers_initialized": false
     }
   }
 }
