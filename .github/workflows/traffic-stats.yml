@@ -33,7 +33,7 @@ jobs:
           import fs from 'node:fs';
           const token = process.env.GH_TOKEN;
           const hasTrafficToken = Boolean(process.env.TRAFFIC_TOKEN);
-          const repos = ['musicunique', 'FunBun', 'gtasochi', 'aiornot', 'Leksika'];
+          const repos = ['musicunique', 'gtasochi', 'aiornot', 'Leksika', 'casinotest', 'proxy-search', 'gdz-parser', 'recipe'];
           const headers = {
             'Accept': 'application/vnd.github+json',
             'Authorization': `Bearer ${token}`,
