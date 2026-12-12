@@ -27,11 +27,12 @@ jobs:
       - name: Collect repository metadata and Insights
         env:
           TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+          GH_TOKEN: ${{ secrets.TRAFFIC_TOKEN || github.token }}
         run: |
           node <<'NODE'
-          const fs = require('node:fs');
-          const token = process.env.TRAFFIC_TOKEN;
-          if (!token) throw new Error('TRAFFIC_TOKEN secret is missing. Add a token that can read repository traffic for all five public repositories.');
+          import fs from 'node:fs';
+          const token = process.env.GH_TOKEN;
+          const hasTrafficToken = Boolean(process.env.TRAFFIC_TOKEN);
           const repos = ['musicunique', 'FunBun', 'gtasochi', 'aiornot', 'Leksika'];
           const headers = {
             'Accept': 'application/vnd.github+json',
@@ -60,6 +61,7 @@ jobs:
               traffic_error: null
             };
             try {
+              if (!hasTrafficToken) throw new Error('TRAFFIC_TOKEN secret is not configured yet. Repository stars are still collected; Insights will populate after the secret is added.');
               const [views, clones] = await Promise.all([
                 get(`${base}/traffic/views`),
                 get(`${base}/traffic/clones`)
@@ -73,11 +75,8 @@ jobs:
             }
             stats.repositories[repo] = entry;
           }
-          if (trafficSuccess === 0) {
-            fs.writeFileSync('stats.json', JSON.stringify(stats, null, 2) + '\n');
-            throw new Error('GitHub returned no traffic data for any repository. Check TRAFFIC_TOKEN repository access and Actions logs.');
-          }
           fs.writeFileSync('stats.json', JSON.stringify(stats, null, 2) + '\n');
+          if (trafficSuccess === 0) console.log('Stars are updated. Add TRAFFIC_TOKEN with traffic access to enable Insights.');
           console.log(`Traffic data available for ${trafficSuccess}/${repos.length} repositories.`);
           NODE
       - name: Commit updated stats
