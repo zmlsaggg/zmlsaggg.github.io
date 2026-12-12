@@ -29,7 +29,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           node <<'NODE'
-          const fs = require('node:fs');
+          import fs from 'node:fs';
           const repos = ['musicunique', 'FunBun', 'gtasochi', 'aiornot', 'Leksika'];
           const headers = {
             'Accept': 'application/vnd.github+json',
