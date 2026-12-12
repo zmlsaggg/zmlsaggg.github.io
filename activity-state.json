@@ -68,6 +68,38 @@
       "stars_initialized": false,
       "forks_initialized": true,
       "watchers_initialized": false
+    },
+    "RHCP": {
+      "stars": [],
+      "forks": [],
+      "watchers": [],
+      "stars_initialized": false,
+      "forks_initialized": true,
+      "watchers_initialized": false
+    },
+    "moba1v1": {
+      "stars": [],
+      "forks": [],
+      "watchers": [],
+      "stars_initialized": false,
+      "forks_initialized": true,
+      "watchers_initialized": false
+    },
+    "state-sandbox": {
+      "stars": [],
+      "forks": [],
+      "watchers": [],
+      "stars_initialized": false,
+      "forks_initialized": true,
+      "watchers_initialized": false
+    },
+    "FunBun": {
+      "stars": [],
+      "forks": [],
+      "watchers": [],
+      "stars_initialized": false,
+      "forks_initialized": true,
+      "watchers_initialized": false
     }
   }
 }
