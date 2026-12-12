@@ -8,7 +8,7 @@ on:
       - ".github/workflows/traffic-stats.yml"
       - ".github/workflows/activity.yml"
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/20 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -33,7 +33,6 @@ jobs:
           const repos = ['musicunique', 'FunBun', 'gtasochi', 'aiornot', 'Leksika'];
           const headers = {
             'Accept': 'application/vnd.github+json',
-            'Authorization': `Bearer ${process.env.GH_TOKEN}`,
             'X-GitHub-Api-Version': '2022-11-28',
             'User-Agent': 'zmlsaggg-portfolio-activity'
           };
@@ -43,7 +42,7 @@ jobs:
               const response = await fetch(`${url}${url.includes('?') ? '&' : '?'}per_page=100&page=${page}`, {
                 headers: { ...headers, ...(accept ? { Accept: accept } : {}) }
               });
-              if (!response.ok) throw new Error(`${response.status} while reading ${url}`);
+              if (!response.ok) throw new Error(`${response.status} while reading ${url}: ${(await response.text()).slice(0, 250)}`);
               const items = await response.json();
               out.push(...items);
               if (items.length < 100) break;
@@ -60,33 +59,32 @@ jobs:
           for (const repo of repos) {
             const base = `https://api.github.com/repos/zmlsaggg/${repo}`;
             const previous = oldState.repositories?.[repo];
-            try {
-              const [stars, forks, watchers] = await Promise.all([
-                list(`${base}/stargazers`, 'application/vnd.github.star+json'),
-                list(`${base}/forks?sort=newest`),
-                list(`${base}/subscribers`)
-              ]);
-              const starIds = stars.map(x => `${x.user.login}:${x.starred_at}`);
-              const forkIds = forks.map(x => x.full_name);
-              const watcherIds = watchers.map(x => x.login);
-              if (previous) {
-                for (const star of stars) {
-                  const id = `${star.user.login}:${star.starred_at}`;
-                  if (!previous.stars.includes(id)) events.push({ id: `${repo}:star:${id}`, type: 'star', repo, user: star.user.login, at: star.starred_at || now });
-                }
-                for (const fork of forks) {
-                  if (!previous.forks.includes(fork.full_name)) events.push({ id: `${repo}:fork:${fork.full_name}`, type: 'fork', repo, user: fork.owner.login, at: fork.created_at || now });
-                }
-                for (const watcher of watchers) {
-                  if (!previous.watchers.includes(watcher.login)) events.push({ id: `${repo}:watch:${watcher.login}:${now}`, type: 'watch', repo, user: watcher.login, at: now });
-                }
+            const safeList = async (url, accept) => {
+              try { return await list(url, accept); }
+              catch (error) { console.error(`Could not read ${url}: ${error.message}`); return null; }
+            };
+            const [stars, forks, watchers] = await Promise.all([
+              safeList(`${base}/stargazers`, 'application/vnd.github.star+json'),
+              safeList(`${base}/forks?sort=newest`),
+              safeList(`${base}/subscribers`)
+            ]);
+            const starIds = stars ? stars.map(x => `${x.user.login}:${x.starred_at}`) : (previous?.stars || []);
+            const forkIds = forks ? forks.map(x => x.full_name) : (previous?.forks || []);
+            const watcherIds = watchers ? watchers.map(x => x.login) : (previous?.watchers || []);
+            if (previous) {
+              if (stars) for (const star of stars) {
+                const id = `${star.user.login}:${star.starred_at}`;
+                if (!previous.stars.includes(id)) events.push({ id: `${repo}:star:${id}`, type: 'star', repo, user: star.user.login, at: star.starred_at || now });
               }
-              nextState.repositories[repo] = { stars: starIds, forks: forkIds, watchers: watcherIds };
-              console.log(`${repo}: ${stars.length} stars, ${forks.length} forks, ${watchers.length} watchers`);
-            } catch (error) {
-              console.error(`Could not inspect ${repo}: ${error.message}`);
-              if (previous) nextState.repositories[repo] = previous;
+              if (forks) for (const fork of forks) {
+                if (!previous.forks.includes(fork.full_name)) events.push({ id: `${repo}:fork:${fork.full_name}`, type: 'fork', repo, user: fork.owner.login, at: fork.created_at || now });
+              }
+              if (watchers) for (const watcher of watchers) {
+                if (!previous.watchers.includes(watcher.login)) events.push({ id: `${repo}:watch:${watcher.login}:${now}`, type: 'watch', repo, user: watcher.login, at: now });
+              }
             }
+            nextState.repositories[repo] = { stars: starIds, forks: forkIds, watchers: watcherIds };
+            console.log(`${repo}: stars ${stars?.length ?? 'unavailable'}, forks ${forks?.length ?? 'unavailable'}, watchers ${watchers?.length ?? 'unavailable'}`);
           }
           const unique = new Map(events.map(event => [event.id, event]));
           const retained = [...unique.values()].filter(event => Date.now() - Date.parse(event.at) < 60 * 60 * 1000).sort((a, b) => a.at.localeCompare(b.at));
