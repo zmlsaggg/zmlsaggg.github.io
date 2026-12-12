@@ -1,0 +1,101 @@
+name: Track GitHub activity
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Detect new stars, forks and watchers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const repos = ['musicunique', 'FunBun', 'gtasochi', 'aiornot', 'Leksika'];
+          const headers = {
+            'Accept': 'application/vnd.github+json',
+            'Authorization': `Bearer ${process.env.GH_TOKEN}`,
+            'X-GitHub-Api-Version': '2022-11-28',
+            'User-Agent': 'zmlsaggg-portfolio-activity'
+          };
+          async function list(url, accept) {
+            const out = [];
+            for (let page = 1; page <= 10; page++) {
+              const response = await fetch(`${url}${url.includes('?') ? '&' : '?'}per_page=100&page=${page}`, {
+                headers: { ...headers, ...(accept ? { Accept: accept } : {}) }
+              });
+              if (!response.ok) throw new Error(`${response.status} while reading ${url}`);
+              const items = await response.json();
+              out.push(...items);
+              if (items.length < 100) break;
+            }
+            return out;
+          }
+          const statePath = 'activity-state.json';
+          const activityPath = 'activity.json';
+          const oldState = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, 'utf8')) : { repositories: {} };
+          const activity = fs.existsSync(activityPath) ? JSON.parse(fs.readFileSync(activityPath, 'utf8')) : { events: [] };
+          const nextState = { repositories: {} };
+          const events = (activity.events || []).filter(event => Date.now() - Date.parse(event.at) < 60 * 60 * 1000);
+          const now = new Date().toISOString();
+          for (const repo of repos) {
+            const base = `https://api.github.com/repos/zmlsaggg/${repo}`;
+            const previous = oldState.repositories?.[repo];
+            try {
+              const [stars, forks, watchers] = await Promise.all([
+                list(`${base}/stargazers`, 'application/vnd.github.star+json'),
+                list(`${base}/forks?sort=newest`),
+                list(`${base}/subscribers`)
+              ]);
+              const starIds = stars.map(x => `${x.user.login}:${x.starred_at}`);
+              const forkIds = forks.map(x => x.full_name);
+              const watcherIds = watchers.map(x => x.login);
+              if (previous) {
+                for (const star of stars) {
+                  const id = `${star.user.login}:${star.starred_at}`;
+                  if (!previous.stars.includes(id)) events.push({ id: `${repo}:star:${id}`, type: 'star', repo, user: star.user.login, at: star.starred_at || now });
+                }
+                for (const fork of forks) {
+                  if (!previous.forks.includes(fork.full_name)) events.push({ id: `${repo}:fork:${fork.full_name}`, type: 'fork', repo, user: fork.owner.login, at: fork.created_at || now });
+                }
+                for (const watcher of watchers) {
+                  if (!previous.watchers.includes(watcher.login)) events.push({ id: `${repo}:watch:${watcher.login}:${now}`, type: 'watch', repo, user: watcher.login, at: now });
+                }
+              }
+              nextState.repositories[repo] = { stars: starIds, forks: forkIds, watchers: watcherIds };
+              console.log(`${repo}: ${stars.length} stars, ${forks.length} forks, ${watchers.length} watchers`);
+            } catch (error) {
+              console.error(`Could not inspect ${repo}: ${error.message}`);
+              if (previous) nextState.repositories[repo] = previous;
+            }
+          }
+          const unique = new Map(events.map(event => [event.id, event]));
+          const retained = [...unique.values()].filter(event => Date.now() - Date.parse(event.at) < 60 * 60 * 1000).sort((a, b) => a.at.localeCompare(b.at));
+          fs.writeFileSync(statePath, JSON.stringify(nextState, null, 2) + '\n');
+          fs.writeFileSync(activityPath, JSON.stringify({ updated_at: now, window_minutes: 60, events: retained }, null, 2) + '\n');
+          console.log(`Retained ${retained.length} recent public GitHub events.`);
+          NODE
+      - name: Commit activity snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add activity-state.json activity.json
+          if git diff --cached --quiet; then
+            echo "No new activity."
+          else
+            git commit -m "chore: refresh GitHub activity feed"
+            git push
+          fi
