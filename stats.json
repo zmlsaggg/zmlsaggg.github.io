@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T03:18:05.354Z",
+  "updated_at": "2026-12-17T10:59:59.191Z",
   "window_days": 14,
   "repositories": {
     "musicunique": {
@@ -12,8 +12,8 @@
         "uniques": 1
       },
       "clones": {
-        "count": 341,
-        "uniques": 129
+        "count": 342,
+        "uniques": 130
       },
       "traffic_error": null
     },
@@ -27,8 +27,8 @@
         "uniques": 3
       },
       "clones": {
-        "count": 2723,
-        "uniques": 756
+        "count": 2851,
+        "uniques": 773
       },
       "traffic_error": null
     },
@@ -53,12 +53,12 @@
       "watchers_count": 1,
       "pushed_at": "2026-12-16T15:27:31Z",
       "views": {
-        "count": 41,
+        "count": 36,
         "uniques": 6
       },
       "clones": {
-        "count": 785,
-        "uniques": 170
+        "count": 800,
+        "uniques": 175
       },
       "traffic_error": null
     },
@@ -72,8 +72,8 @@
         "uniques": 4
       },
       "clones": {
-        "count": 2688,
-        "uniques": 604
+        "count": 2721,
+        "uniques": 617
       },
       "traffic_error": null
     },
@@ -87,8 +87,8 @@
         "uniques": 1
       },
       "clones": {
-        "count": 12,
-        "uniques": 11
+        "count": 13,
+        "uniques": 12
       },
       "traffic_error": null
     },
@@ -102,8 +102,8 @@
         "uniques": 1
       },
       "clones": {
-        "count": 14,
-        "uniques": 12
+        "count": 16,
+        "uniques": 14
       },
       "traffic_error": null
     },
@@ -117,8 +117,8 @@
         "uniques": 0
       },
       "clones": {
-        "count": 17,
-        "uniques": 14
+        "count": 18,
+        "uniques": 15
       },
       "traffic_error": null
     },
@@ -159,7 +159,7 @@
       "pushed_at": "2025-02-04T04:25:35Z",
       "views": null,
       "clones": null,
-      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-page-views\",\"status\":\"403\"}"
+      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-repository-clones\",\"status\":\"403\"}"
     },
     "FunBun": {
       "stargazers_count": 0,
@@ -167,12 +167,12 @@
       "watchers_count": 0,
       "pushed_at": "2026-12-15T22:08:44Z",
       "views": {
-        "count": 490,
-        "uniques": 46
+        "count": 393,
+        "uniques": 45
       },
       "clones": {
-        "count": 8424,
-        "uniques": 1054
+        "count": 6238,
+        "uniques": 860
       },
       "traffic_error": null
     }
