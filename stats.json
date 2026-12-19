@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T20:34:30.706Z",
+  "updated_at": "2026-12-19T00:35:06.178Z",
   "window_days": 14,
   "repositories": {
     "musicunique": {
@@ -159,7 +159,7 @@
       "pushed_at": "2025-02-04T04:25:35Z",
       "views": null,
       "clones": null,
-      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-page-views\",\"status\":\"403\"}"
+      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-repository-clones\",\"status\":\"403\"}"
     },
     "FunBun": {
       "stargazers_count": 0,
