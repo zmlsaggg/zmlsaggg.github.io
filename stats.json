@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T02:12:36.192Z",
+  "updated_at": "2026-12-21T09:01:52.311Z",
   "window_days": 14,
   "repositories": {
     "musicunique": {
@@ -23,12 +23,12 @@
       "watchers_count": 0,
       "pushed_at": "2026-12-20T20:18:42Z",
       "views": {
-        "count": 266,
-        "uniques": 3
+        "count": 282,
+        "uniques": 4
       },
       "clones": {
-        "count": 3047,
-        "uniques": 817
+        "count": 3234,
+        "uniques": 858
       },
       "traffic_error": null
     },
@@ -53,12 +53,12 @@
       "watchers_count": 1,
       "pushed_at": "2026-12-20T10:13:45Z",
       "views": {
-        "count": 31,
+        "count": 34,
         "uniques": 7
       },
       "clones": {
-        "count": 825,
-        "uniques": 182
+        "count": 833,
+        "uniques": 184
       },
       "traffic_error": null
     },
@@ -72,8 +72,8 @@
         "uniques": 5
       },
       "clones": {
-        "count": 2823,
-        "uniques": 634
+        "count": 2838,
+        "uniques": 639
       },
       "traffic_error": null
     },
@@ -87,8 +87,8 @@
         "uniques": 1
       },
       "clones": {
-        "count": 10,
-        "uniques": 9
+        "count": 17,
+        "uniques": 13
       },
       "traffic_error": null
     },
@@ -102,8 +102,8 @@
         "uniques": 1
       },
       "clones": {
-        "count": 13,
-        "uniques": 11
+        "count": 26,
+        "uniques": 15
       },
       "traffic_error": null
     },
@@ -117,8 +117,8 @@
         "uniques": 0
       },
       "clones": {
-        "count": 15,
-        "uniques": 11
+        "count": 17,
+        "uniques": 13
       },
       "traffic_error": null
     },
@@ -147,8 +147,8 @@
         "uniques": 1
       },
       "clones": {
-        "count": 1963,
-        "uniques": 490
+        "count": 1969,
+        "uniques": 492
       },
       "traffic_error": null
     },
@@ -159,7 +159,7 @@
       "pushed_at": "2025-02-04T04:25:35Z",
       "views": null,
       "clones": null,
-      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-repository-clones\",\"status\":\"403\"}"
+      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-page-views\",\"status\":\"403\"}"
     },
     "FunBun": {
       "stargazers_count": 0,
@@ -167,12 +167,12 @@
       "watchers_count": 0,
       "pushed_at": "2026-12-18T13:18:09Z",
       "views": {
-        "count": 115,
-        "uniques": 22
+        "count": 103,
+        "uniques": 20
       },
       "clones": {
-        "count": 2127,
-        "uniques": 383
+        "count": 1913,
+        "uniques": 322
       },
       "traffic_error": null
     }
