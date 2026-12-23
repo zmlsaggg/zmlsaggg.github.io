@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T21:55:32.790Z",
+  "updated_at": "2026-12-23T23:03:22.554Z",
   "window_days": 14,
   "repositories": {
     "musicunique": {
@@ -183,7 +183,7 @@
       "pushed_at": "2026-12-21T22:37:13Z",
       "views": null,
       "clones": null,
-      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-page-views\",\"status\":\"403\"}"
+      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-repository-clones\",\"status\":\"403\"}"
     },
     "NyxExtended": {
       "stargazers_count": 0,
@@ -198,7 +198,7 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "watchers_count": 0,
-      "pushed_at": "2026-12-23T21:25:54Z",
+      "pushed_at": "2026-12-23T22:32:13Z",
       "views": null,
       "clones": null,
       "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-page-views\",\"status\":\"403\"}"
