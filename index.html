@@ -362,7 +362,6 @@ function handleGithubOAuthReturn(){
   }
 }
 handleGithubOAuthReturn();
-if(authSession)checkGithubSession();
 function starfallBurst(amount=38){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
