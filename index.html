@@ -228,7 +228,7 @@ body.summer:before{background:radial-gradient(ellipse at 50% 100%,#e0a75c20,tran
 <button class="gh-dialog-secondary" id="gh-disconnect" type="button" hidden>ОТКЛЮЧИТЬ</button>
 </div>
 <p id="gh-status" role="status" aria-live="polite"></p>
-<p class="gh-dialog-note">Нужен classic token с правами <code>public_repo</code> и <code>notifications</code>. Токен хранится только в sessionStorage текущей вкладки и отправляется напрямую в GitHub API. Не вставляй токен с доступом к приватным репозиториям.</p>
+<p class="gh-dialog-note">Нужен classic token с правами <code>public_repo</code> и <code>notifications</code>. Важно: <code>public_repo</code> даёт широкие права записи в публичные репозитории, а не только в выбранную карточку. Используй отдельный токен и отзови его после использования. Он хранится только в sessionStorage текущей вкладки и отправляется напрямую в GitHub API; после закрытия вкладки удаляется.</p>
 </div>
 </dialog>
 <button id="secret" aria-label="Tiny surprise" title="psst">✳</button><aside id="activity-toast" role="status" aria-live="polite"><canvas id="toast-confetti"></canvas><div class="toast-head"><span class="toast-icon" id="toast-icon">✦</span><span class="toast-title" id="toast-title">GITHUB ACTIVITY</span></div><button class="toast-close" id="toast-close" aria-label="Close notification">×</button><div class="toast-body" id="toast-body"></div><div class="toast-detail" id="toast-detail"></div><div class="toast-progress" id="toast-progress"></div></aside>
