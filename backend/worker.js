@@ -272,7 +272,7 @@ async function startLogin(request, env) {
   const authorize = new URL("https://github.com/login/oauth/authorize");
   authorize.searchParams.set("client_id", env.GITHUB_CLIENT_ID);
   authorize.searchParams.set("redirect_uri", callback);
-  authorize.searchParams.set("scope", "public_repo notifications offline_access");
+  authorize.searchParams.set("scope", "public_repo notifications read:user offline_access");
   authorize.searchParams.set("state", state);
   authorize.searchParams.set("code_challenge", challenge);
   authorize.searchParams.set("code_challenge_method", "S256");
@@ -298,7 +298,7 @@ async function finishLogin(request, env) {
   try {
     const tokenData = await exchangeCode(env, code, callback, verifier);
     const grantedScopes = String(tokenData.scope || "").split(/[ ,]+/).filter(Boolean);
-    if (!grantedScopes.includes("public_repo") || !grantedScopes.includes("notifications")) {
+    if (!grantedScopes.includes("public_repo") || !grantedScopes.includes("notifications") || !grantedScopes.includes("read:user")) {
       return authError(env, "Нужно разрешить public_repo и notifications.");
     }
 
