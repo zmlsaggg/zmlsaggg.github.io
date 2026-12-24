@@ -189,22 +189,18 @@ function sessionTtl(env) {
 }
 
 async function githubRequest(path, token, options = {}) {
-  const response = await fetch("https://api.github.com/" + path, {
-    method: options.method || "GET",
-    headers: {
-      "Accept": "application/vnd.github+json",
-      "Authorization": "Bearer " + token,
-      "X-GitHub-Api-Version": "2022-11-28",
-      "User-Agent": "zmlsaggg-portfolio"
-    },
-    ...(options.body ? { body: JSON.stringify(options.body), headers: {
-      "Accept": "application/vnd.github+json",
-      "Authorization": "Bearer " + token,
-      "X-GitHub-Api-Version": "2022-11-28",
-      "User-Agent": "zmlsaggg-portfolio",
-      "Content-Type": "application/json"
-    } } : {})
-  });
+  const headers = {
+    "Accept": "application/vnd.github+json",
+    "Authorization": "Bearer " + token,
+    "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "zmlsaggg-portfolio"
+  };
+  const init = { method: options.method || "GET", headers };
+  if (options.body !== undefined) {
+    headers["Content-Type"] = "application/json";
+    init.body = JSON.stringify(options.body);
+  }
+  const response = await fetch("https://api.github.com/" + path, init);
 
   if (response.status === 204) return null;
   const payload = await response.json().catch(() => ({}));
