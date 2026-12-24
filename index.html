@@ -221,7 +221,7 @@ body.summer:before{background:radial-gradient(ellipse at 50% 100%,#e0a75c20,tran
 <p class="gh-dialog-copy">Подключи свой GitHub-аккаунт, чтобы поставить звезду, создать fork и подписаться на обновления. Комбинированное сердечко запускает все три действия.</p>
 <div class="gh-target" id="gh-target">Choose a project</div>
 <label class="gh-token-label" for="gh-token" id="gh-token-label">ТВОЙ PERSONAL ACCESS TOKEN</label>
-<input id="gh-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_… или ghp_…">
+<input id="gh-token" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_…">
 <a class="gh-token-link" href="https://github.com/settings/tokens/new?scopes=public_repo,notifications&description=Portfolio%20support" target="_blank" rel="noopener noreferrer">Создать classic token с нужными правами ↗</a>
 <div class="gh-dialog-actions">
 <button class="gh-dialog-primary" id="gh-run" type="button">ПОДКЛЮЧИТЬ И ВЫПОЛНИТЬ</button>
@@ -234,7 +234,6 @@ body.summer:before{background:radial-gradient(ellipse at 50% 100%,#e0a75c20,tran
 <button id="secret" aria-label="Tiny surprise" title="psst">✳</button><aside id="activity-toast" role="status" aria-live="polite"><canvas id="toast-confetti"></canvas><div class="toast-head"><span class="toast-icon" id="toast-icon">✦</span><span class="toast-title" id="toast-title">GITHUB ACTIVITY</span></div><button class="toast-close" id="toast-close" aria-label="Close notification">×</button><div class="toast-body" id="toast-body"></div><div class="toast-detail" id="toast-detail"></div><div class="toast-progress" id="toast-progress"></div></aside>
 <script>
 
-const SUPPORT_REPO={owner:"zmlsaggg",repo:"zmlsaggg.github.io"};
 const SUPPORT_TOKEN_KEY="portfolio-github-token-session";
 let supportAction="all";
 const supportDialog=document.getElementById("github-support-dialog");
@@ -409,7 +408,7 @@ cards.forEach(card=>{
  meta.appendChild(group);
 });
 document.getElementById("year").textContent=new Date().getFullYear();document.getElementById("project-count").textContent=cards.length;
-cards.forEach(card=>{const open=()=>{if(card.dataset.url)window.location.assign(card.dataset.url);};card.addEventListener("click",event=>{if(event.target.closest("a,button"))return;open();});card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open();}});});
+cards.forEach(card=>{const open=()=>{if(card.dataset.url)window.location.assign(card.dataset.url);};card.addEventListener("click",event=>{if(event.target.closest("a,button"))return;open();});card.addEventListener("keydown",event=>{if(event.target!==card)return;if(event.key==="Enter"||event.key===" "){event.preventDefault();open();}});});
 let currentFilter="all",repoData={};
 function render(){const mode=document.getElementById("sort").value;const shown=cards.filter(c=>currentFilter==="all"||c.dataset.category===currentFilter);shown.sort((a,b)=>{if(mode==="name")return a.querySelector("h3").textContent.localeCompare(b.querySelector("h3").textContent);if(mode==="recent")return (repoData[b.dataset.repo]?.pushed_at||"").localeCompare(repoData[a.dataset.repo]?.pushed_at||"");return (repoData[b.dataset.repo]?.stargazers_count||0)-(repoData[a.dataset.repo]?.stargazers_count||0)||((repoData[b.dataset.repo]?.forks_count||0)-(repoData[a.dataset.repo]?.forks_count||0));});cards.forEach(c=>c.hidden=true);shown.forEach(c=>{c.hidden=false;grid.appendChild(c);});}
 document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;currentFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render();});
