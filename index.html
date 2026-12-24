@@ -79,16 +79,25 @@ body.summer:before{background:radial-gradient(ellipse at 50% 100%,#e0a75c20,tran
 #starfall-canvas{position:fixed;inset:0;z-index:30;width:100%;height:100%;pointer-events:none}
 @media(max-width:650px){.header-actions{gap:7px}.support-actions{gap:3px}.gh-action{width:30px;height:30px;border-radius:9px}.gh-action--all{width:35px;height:35px}.gh-action svg{width:15px;height:15px}.gh-action--all svg{width:21px;height:21px}.github{padding:9px 10px;font-size:9px}.gh-dialog-panel{padding:22px 19px 19px}}
 
+
+.card-gh-actions{display:inline-flex;align-items:center;gap:3px;margin-left:2px}
+.repo-action{width:24px;height:24px;padding:0;display:grid;place-items:center;border:1px solid #ffffff1b;border-radius:7px;background:#ffffff05;color:#a9a2b5;cursor:pointer;transition:transform .2s,border-color .2s,color .2s,background .2s}
+.repo-action svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.repo-action:hover{transform:translateY(-2px);border-color:#b9a5ff88;background:#b5a0ff13;color:#f4efff}
+.repo-action--all{width:27px;height:27px;border-color:#cdbbff55;background:linear-gradient(145deg,#d9caff18,#ffffff04);color:#e8dbff;box-shadow:inset 0 1px #ffffff18,0 0 14px #b5a0ff10}
+.repo-action--all svg{width:16px;height:16px;stroke:#e6d9ff;fill:#d7c6ff12;filter:drop-shadow(0 0 4px #b5a0ff88)}
+.repo-action--all .heart-star{fill:#fff0ff;stroke:#fff0ff;stroke-width:.7}
+.repo-action--all:hover{border-color:#f0bbdfaa;background:#d7a8e526;color:#fff;box-shadow:0 0 20px #dca9e344}
+.repo-action:focus-visible{outline:2px solid #c9b8ff;outline-offset:2px}
+.bottom{flex-wrap:wrap}
+.meta{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:650px){.card-gh-actions{gap:2px}.repo-action{width:22px;height:22px}.repo-action--all{width:25px;height:25px}.repo-action svg{width:12px;height:12px}.repo-action--all svg{width:15px;height:15px}}
+
 </style>
 </head>
 <body>
 <canvas id="flow" aria-hidden="true"></canvas><div class="noise"></div><div id="season" aria-hidden="true"></div>
-<header class="wrap"><a class="brand" href="/">zmlsaggg<b>.</b></a><div class="header-actions"><div class="support-actions" aria-label="GitHub support actions">
-<button class="gh-action" type="button" data-gh-action="star" aria-label="Star portfolio repository" title="Star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93L12 2.8Z"/></svg></button>
-<button class="gh-action" type="button" data-gh-action="fork" aria-label="Fork portfolio repository" title="Fork"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="18" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M6 7.2v4.1a4 4 0 0 0 4 4h5.8M18 7.2v3M15.8 13.1l2.2 2.2 2.2-2.2"/></svg></button>
-<button class="gh-action" type="button" data-gh-action="watch" aria-label="Watch portfolio repository" title="Watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.3 12s3.45-6 9.7-6 9.7 6 9.7 6-3.45 6-9.7 6-9.7-6-9.7-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></button>
-<button class="gh-action gh-action--all" type="button" data-gh-action="all" aria-label="Star, fork and watch in one click" title="Support everything"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 24s-9.4-5.6-10.7-11.2C2.1 7.5 5.3 4 9.1 4c2.2 0 3.9 1.2 4.9 3 1-1.8 2.7-3 4.9-3 3.8 0 7 3.5 5.8 8.8C23.4 18.4 14 24 14 24Z"/><path d="m14 8.6 1.55 3.15 3.48.5-2.52 2.46.6 3.47L14 16.54l-3.11 1.64.6-3.47-2.52-2.46 3.48-.5L14 8.6Z" class="heart-star"/></svg></button>
-</div><a class="github" href="https://github.com/zmlsaggg" target="_blank" rel="noreferrer">GITHUB ↗</a></div></header>
+<header class="wrap"><a class="brand" href="/">zmlsaggg<b>.</b></a><a class="github" href="https://github.com/zmlsaggg" target="_blank" rel="noreferrer">GITHUB ↗</a></header>
 <main class="wrap">
 
 <section id="projects" aria-label="My projects">
@@ -210,7 +219,7 @@ body.summer:before{background:radial-gradient(ellipse at 50% 100%,#e0a75c20,tran
 <div class="gh-dialog-kicker">GITHUB · COMMUNITY SUPPORT</div>
 <h2 class="gh-dialog-title" id="gh-dialog-title">Поддержать проект</h2>
 <p class="gh-dialog-copy">Подключи свой GitHub-аккаунт, чтобы поставить звезду, создать fork и подписаться на обновления. Комбинированное сердечко запускает все три действия.</p>
-<div class="gh-target">zmlsaggg / zmlsaggg.github.io</div>
+<div class="gh-target" id="gh-target">Choose a project</div>
 <label class="gh-token-label" for="gh-token" id="gh-token-label">ТВОЙ PERSONAL ACCESS TOKEN</label>
 <input id="gh-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_… или ghp_…">
 <a class="gh-token-link" href="https://github.com/settings/tokens/new?scopes=public_repo,notifications&description=Portfolio%20support" target="_blank" rel="noopener noreferrer">Создать classic token с нужными правами ↗</a>
@@ -234,8 +243,9 @@ const supportRunButton=document.getElementById("gh-run");
 const supportStatus=document.getElementById("gh-status");
 const supportDisconnect=document.getElementById("gh-disconnect");
 function setSupportStatus(message){supportStatus.textContent=message;}
-function openSupportDialog(action){
-  supportAction=action;
+function openSupportDialog(action,repoName){
+  supportAction=action;supportRepoName=repoName||"";
+  document.getElementById("gh-target").textContent="zmlsaggg / "+supportRepoName;
   const hasToken=Boolean(sessionStorage.getItem(SUPPORT_TOKEN_KEY));
   supportTokenInput.hidden=hasToken;
   document.getElementById("gh-token-label").hidden=hasToken;
@@ -245,7 +255,13 @@ function openSupportDialog(action){
   setSupportStatus(hasToken?"Аккаунт подключён в этой вкладке.":"Токен не передаётся владельцу сайта и не сохраняется после закрытия вкладки.");
   if(!supportDialog.open)supportDialog.showModal();
 }
-document.querySelectorAll("[data-gh-action]").forEach(button=>button.addEventListener("click",()=>openSupportDialog(button.dataset.ghAction)));
+let supportRepoName="";
+document.getElementById("project-grid").addEventListener("click",event=>{
+  const button=event.target.closest("[data-gh-action][data-gh-repo]");
+  if(!button)return;
+  event.preventDefault();event.stopPropagation();
+  openSupportDialog(button.dataset.ghAction,button.dataset.ghRepo);
+});
 document.getElementById("gh-dialog-close").addEventListener("click",()=>supportDialog.close());
 supportDialog.addEventListener("click",event=>{if(event.target===supportDialog)supportDialog.close();});
 supportDisconnect.addEventListener("click",()=>{
@@ -274,8 +290,8 @@ async function githubSupportRequest(path,token,options={}){
   }
   return payload;
 }
-async function doSupportAction(action,token,user){
-  const owner=SUPPORT_REPO.owner,repo=SUPPORT_REPO.repo,fullName=(owner+"/"+repo).toLowerCase();
+async function doSupportAction(action,token,user,repo){
+  const owner="zmlsaggg",fullName=(owner+"/"+repo).toLowerCase();
   if(action==="star"){
     await githubSupportRequest("user/starred/"+owner+"/"+repo,token,{method:"PUT"});
     return "★ Star поставлен";
@@ -305,7 +321,7 @@ async function runSupportActions(){
     for(const action of actions){
       const label=action==="star"?"звезду":action==="watch"?"подписку":"fork";
       setSupportStatus("Выполняю: "+label+"…\n"+results.join("\n"));
-      try{results.push(await doSupportAction(action,token,user));successes++;}
+      try{results.push(await doSupportAction(action,token,user,supportRepoName));successes++;}
       catch(error){
         if(error.status===401){sessionStorage.removeItem(SUPPORT_TOKEN_KEY);throw error;}
         results.push("Не выполнено ("+label+"): "+error.message);
@@ -372,6 +388,26 @@ function starfallBurst(amount=38){
 }
 
 const cards=[...document.querySelectorAll(".card")],grid=document.getElementById("project-grid");
+const actionIcons={
+ star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93L12 2.8Z"/></svg>',
+ fork:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="18" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M6 7.2v4.1a4 4 0 0 0 4 4h5.8M18 7.2v3M15.8 13.1l2.2 2.2 2.2-2.2"/></svg>',
+ watch:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.3 12s3.45-6 9.7-6 9.7 6 9.7 6-3.45 6-9.7 6-9.7-6-9.7-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>',
+ all:'<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 24s-9.4-5.6-10.7-11.2C2.1 7.5 5.3 4 9.1 4c2.2 0 3.9 1.2 4.9 3 1-1.8 2.7-3 4.9-3 3.8 0 7 3.5 5.8 8.8C23.4 18.4 14 24 14 24Z"/><path class="heart-star" d="m14 8.6 1.55 3.15 3.48.5-2.52 2.46.6 3.47L14 16.54l-3.11 1.64.6-3.47-2.52-2.46 3.48-.5L14 8.6Z"/></svg>'
+};
+cards.forEach(card=>{
+ const repoName=card.dataset.repo,meta=card.querySelector(".meta");
+ if(!repoName||!meta||meta.querySelector(".card-gh-actions"))return;
+ const group=document.createElement("span");group.className="card-gh-actions";group.setAttribute("aria-label","GitHub actions");
+ for(const action of ["star","fork","watch","all"]){
+  const button=document.createElement("button");button.type="button";
+  button.className="repo-action"+(action==="all"?" repo-action--all":"");
+  button.dataset.ghAction=action;button.dataset.ghRepo=repoName;
+  button.setAttribute("aria-label",action==="star"?"Star "+repoName:action==="fork"?"Fork "+repoName:action==="watch"?"Watch "+repoName:"Star, fork and watch "+repoName);
+  button.title=action==="star"?"Star":action==="fork"?"Fork":action==="watch"?"Watch":"Do all three";
+  button.innerHTML=actionIcons[action];group.appendChild(button);
+ }
+ meta.appendChild(group);
+});
 document.getElementById("year").textContent=new Date().getFullYear();document.getElementById("project-count").textContent=cards.length;
 cards.forEach(card=>{const open=()=>{if(card.dataset.url)window.location.assign(card.dataset.url);};card.addEventListener("click",event=>{if(event.target.closest("a,button"))return;open();});card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open();}});});
 let currentFilter="all",repoData={};
