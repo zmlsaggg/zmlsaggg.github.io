@@ -64,18 +64,20 @@ body.summer:before{background:radial-gradient(ellipse at 50% 100%,#e0a75c20,tran
 .gh-dialog-title{margin:11px 35px 7px 0;font-size:23px;letter-spacing:-1px}
 .gh-dialog-copy{margin:0 0 15px;color:#aca5b6;font-size:12px;line-height:1.65}
 .gh-target{display:inline-block;margin-bottom:16px;padding:6px 9px;border:1px solid #ffffff16;border-radius:8px;background:#ffffff07;color:#d9ceff;font:10px var(--mono)}
-.gh-token-label{display:block;margin-bottom:7px;color:#d8d0e4;font:10px var(--mono);letter-spacing:.6px}
-#gh-token{width:100%;height:43px;padding:0 13px;border:1px solid #ffffff24;border-radius:11px;background:#090810;color:#f7f3ff;font:12px var(--mono);outline:none}
-#gh-token:focus{border-color:#b5a0ff88;box-shadow:0 0 0 3px #b5a0ff17}
-.gh-token-link{display:inline-block;margin-top:9px;color:#c9baff;font:10px var(--mono);text-decoration:underline;text-underline-offset:3px}
-.gh-dialog-actions{display:flex;gap:9px;margin-top:18px}
-.gh-dialog-primary,.gh-dialog-secondary{min-height:40px;padding:0 15px;border-radius:11px;font:10px var(--mono);letter-spacing:.4px;cursor:pointer}
-.gh-dialog-primary{border:1px solid #c2adff80;background:linear-gradient(120deg,#a78bfa30,#e7a9d226);color:#f5efff;flex:1}
-.gh-dialog-primary:hover{background:linear-gradient(120deg,#a78bfa48,#e7a9d23a)}
-.gh-dialog-primary:disabled{opacity:.5;cursor:wait}
-.gh-dialog-secondary{border:1px solid #ffffff20;background:#ffffff06;color:#aaa2b5}
-#gh-status{min-height:18px;margin:14px 0 0;color:#c7bdd6;font:10px var(--mono);line-height:1.6;white-space:pre-line}
-.gh-dialog-note{margin:13px 0 0;color:#81798e;font-size:10px;line-height:1.6}
+.gh-auth-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 13px;padding:11px 12px;border:1px solid #ffffff16;border-radius:12px;background:#ffffff05}
+.gh-account{display:flex;align-items:center;gap:8px;color:#9e96aa;font:9px var(--mono);letter-spacing:.5px}
+.gh-account-dot{width:7px;height:7px;border-radius:50%;background:#777181;box-shadow:0 0 9px #77718166}
+.gh-account.connected{color:#d8ceff}
+.gh-account.connected .gh-account-dot{background:#9de2c0;box-shadow:0 0 9px #9de2c088}
+.gh-dialog-primary{min-height:39px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #c2adff80;border-radius:10px;background:linear-gradient(120deg,#a78bfa30,#e7a9d226);color:#f5efff;font:10px var(--mono);letter-spacing:.2px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.gh-dialog-primary:hover{background:linear-gradient(120deg,#a78bfa48,#e7a9d23a);border-color:#decfff;transform:translateY(-1px)}
+.gh-dialog-primary:disabled{opacity:.55;cursor:wait;transform:none}
+#gh-status{min-height:20px;margin:12px 0 0;color:#c7bdd6;font:10px var(--mono);line-height:1.65;white-space:pre-line}
+.gh-dialog-note{margin:13px 0 0;color:#81798e;font-size:10px;line-height:1.65}
+.gh-dialog-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px;padding-top:13px;border-top:1px solid #ffffff12}
+.gh-dialog-logout,.gh-dialog-done{padding:9px 12px;border:1px solid #ffffff24;border-radius:9px;background:#ffffff06;color:#b8b0c5;font:9px var(--mono);cursor:pointer}
+.gh-dialog-done{margin-left:auto;border-color:#d5c5ff66;background:#b5a0ff16;color:#e9ddff}
+.gh-dialog-done:hover{background:#b5a0ff2b}
 #starfall-canvas{position:fixed;inset:0;z-index:30;width:100%;height:100%;pointer-events:none}
 @media(max-width:650px){.header-actions{gap:7px}.support-actions{gap:3px}.gh-action{width:30px;height:30px;border-radius:9px}.gh-action--all{width:35px;height:35px}.gh-action svg{width:15px;height:15px}.gh-action--all svg{width:21px;height:21px}.github{padding:9px 10px;font-size:9px}.gh-dialog-panel{padding:22px 19px 19px}}
 
@@ -215,131 +217,151 @@ body.summer:before{background:radial-gradient(ellipse at 50% 100%,#e0a75c20,tran
 <div id="mascot" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34"><path d="M8 17Q4 1 13 9L18 15Q22 14 25 15L31 7Q37 4 34 19Q39 29 28 34H13Q1 30 8 17Z" fill="#d9ceff" stroke="#fff" stroke-width="1.5"/><circle cx="15" cy="23" r="2" fill="#211a30"/><circle cx="26" cy="23" r="2" fill="#211a30"/><path d="M18 28Q21 31 24 28" fill="none" stroke="#211a30" stroke-width="1.5" stroke-linecap="round"/></svg></div>
 <dialog id="github-support-dialog" aria-labelledby="gh-dialog-title">
 <div class="gh-dialog-panel">
-<button class="gh-dialog-close" id="gh-dialog-close" type="button" aria-label="Close">×</button>
+<button class="gh-dialog-close" id="gh-dialog-close" type="button" aria-label="Закрыть">×</button>
 <div class="gh-dialog-kicker">GITHUB · COMMUNITY SUPPORT</div>
 <h2 class="gh-dialog-title" id="gh-dialog-title">Поддержать проект</h2>
-<p class="gh-dialog-copy">Подключи свой GitHub-аккаунт, чтобы поставить звезду, создать fork и подписаться на обновления. Комбинированное сердечко запускает все три действия.</p>
-<div class="gh-target" id="gh-target">Choose a project</div>
-<label class="gh-token-label" for="gh-token" id="gh-token-label">ТВОЙ PERSONAL ACCESS TOKEN</label>
-<input id="gh-token" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_…">
-<a class="gh-token-link" href="https://github.com/settings/tokens/new?scopes=public_repo,notifications&description=Portfolio%20support" target="_blank" rel="noopener noreferrer">Создать classic token с нужными правами ↗</a>
-<div class="gh-dialog-actions">
-<button class="gh-dialog-primary" id="gh-run" type="button">ПОДКЛЮЧИТЬ И ВЫПОЛНИТЬ</button>
-<button class="gh-dialog-secondary" id="gh-disconnect" type="button" hidden>ОТКЛЮЧИТЬ</button>
+<p class="gh-dialog-copy">Один вход через GitHub — и больше никаких токенов. После подтверждения доступа выбранное действие выполнится автоматически.</p>
+<div class="gh-target" id="gh-target">zmlsaggg / project</div>
+<div class="gh-auth-row">
+<div class="gh-account" id="gh-account"><span class="gh-account-dot"></span><span id="gh-account-label">NOT CONNECTED</span></div>
+<button class="gh-dialog-primary" id="gh-connect" type="button">Войти через GitHub ↗</button>
 </div>
-<p id="gh-status" role="status" aria-live="polite"></p>
-<p class="gh-dialog-note">Нужен classic token с правами <code>public_repo</code> и <code>notifications</code>. Важно: <code>public_repo</code> даёт широкие права записи в публичные репозитории, а не только в выбранную карточку. Используй отдельный токен и отзови его после использования. Он хранится только в sessionStorage текущей вкладки и отправляется напрямую в GitHub API; после закрытия вкладки удаляется.</p>
+<p id="gh-status" role="status" aria-live="polite">Для поддержки проекта потребуется один раз разрешить GitHub-приложению нужные действия.</p>
+<p class="gh-dialog-note">Приложение сможет ставить звёзды и создавать форки публичных репозиториев, а также подписывать на обновления. GitHub покажет разрешения до подтверждения. Секреты и GitHub-токены остаются на сервере.</p>
+<div class="gh-dialog-footer">
+<button class="gh-dialog-logout" id="gh-disconnect" type="button" hidden>ВЫЙТИ</button>
+<button class="gh-dialog-done" id="gh-dialog-done" type="button">ЗАКРЫТЬ</button>
+</div>
 </div>
 </dialog>
 <button id="secret" aria-label="Tiny surprise" title="psst">✳</button><aside id="activity-toast" role="status" aria-live="polite"><canvas id="toast-confetti"></canvas><div class="toast-head"><span class="toast-icon" id="toast-icon">✦</span><span class="toast-title" id="toast-title">GITHUB ACTIVITY</span></div><button class="toast-close" id="toast-close" aria-label="Close notification">×</button><div class="toast-body" id="toast-body"></div><div class="toast-detail" id="toast-detail"></div><div class="toast-progress" id="toast-progress"></div></aside>
+<script src="./auth-config.js"></script>
 <script>
-
-const SUPPORT_TOKEN_KEY="portfolio-github-token-session";
-let supportAction="all";
+const AUTH_API_BASE=String(window.PORTFOLIO_AUTH_API||"").trim().replace(/\/+$/,"");
+const AUTH_SESSION_KEY="portfolio-github-session-v1";
+const PENDING_ACTION_KEY="portfolio-github-pending-action";
+let authSession=sessionStorage.getItem(AUTH_SESSION_KEY)||"";
+let supportAction="all",supportRepoName="",supportUser=null;
 const supportDialog=document.getElementById("github-support-dialog");
-const supportTokenInput=document.getElementById("gh-token");
-const supportRunButton=document.getElementById("gh-run");
 const supportStatus=document.getElementById("gh-status");
-const supportDisconnect=document.getElementById("gh-disconnect");
+const supportConnect=document.getElementById("gh-connect");
+const supportLogout=document.getElementById("gh-disconnect");
+const supportAccount=document.getElementById("gh-account");
+const supportAccountLabel=document.getElementById("gh-account-label");
 function setSupportStatus(message){supportStatus.textContent=message;}
+function setSupportAccount(user){
+  supportUser=user||null;
+  supportAccount.classList.toggle("connected",Boolean(user));
+  supportAccountLabel.textContent=user?"@"+user.login:"NOT CONNECTED";
+  supportConnect.hidden=Boolean(user);
+  supportLogout.hidden=!user;
+}
+async function authApi(path,options={}){
+  if(!AUTH_API_BASE)throw new Error("Сначала укажи URL Cloudflare Worker в auth-config.js.");
+  const headers={Accept:"application/json"};
+  if(authSession)headers.Authorization="Bearer "+authSession;
+  if(options.body)headers["Content-Type"]="application/json";
+  const response=await fetch(AUTH_API_BASE+path,{method:options.method||"GET",headers,...(options.body?{body:JSON.stringify(options.body)}:{})});
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok){
+    const error=new Error(payload.error||("Backend вернул "+response.status));
+    error.status=response.status;throw error;
+  }
+  return payload;
+}
+async function checkGithubSession(){
+  if(!authSession)return null;
+  try{
+    const data=await authApi("/api/me");
+    setSupportAccount(data.user);
+    return data.user;
+  }catch(error){
+    if(error.status===401){authSession="";sessionStorage.removeItem(AUTH_SESSION_KEY);}
+    setSupportAccount(null);
+    return null;
+  }
+}
+function beginGithubLogin(){
+  if(!AUTH_API_BASE){setSupportStatus("Backend ещё не подключён. Заполни auth-config.js и настрой Cloudflare Worker.");return;}
+  sessionStorage.setItem(PENDING_ACTION_KEY,JSON.stringify({action:supportAction,repo:supportRepoName}));
+  setSupportStatus("Перенаправляю на безопасную авторизацию GitHub…");
+  window.location.assign(AUTH_API_BASE+"/auth/login");
+}
 function openSupportDialog(action,repoName){
   supportAction=action;supportRepoName=repoName||"";
   document.getElementById("gh-target").textContent="zmlsaggg / "+supportRepoName;
-  const hasToken=Boolean(sessionStorage.getItem(SUPPORT_TOKEN_KEY));
-  supportTokenInput.hidden=hasToken;
-  document.getElementById("gh-token-label").hidden=hasToken;
-  document.querySelector(".gh-token-link").hidden=hasToken;
-  supportDisconnect.hidden=!hasToken;
-  supportRunButton.textContent=hasToken?"ВЫПОЛНИТЬ ДЕЙСТВИЕ":"ПОДКЛЮЧИТЬ И ВЫПОЛНИТЬ";
-  setSupportStatus(hasToken?"Аккаунт подключён в этой вкладке.":"Токен не передаётся владельцу сайта и не сохраняется после закрытия вкладки.");
   if(!supportDialog.open)supportDialog.showModal();
+  if(!AUTH_API_BASE){
+    setSupportAccount(null);supportConnect.hidden=true;
+    setSupportStatus("Backend ещё не подключён. Заполни auth-config.js и настрой Cloudflare Worker — после этого вход будет работать без токенов.");
+    return;
+  }
+  setSupportAccount(null);
+  setSupportStatus("Проверяю GitHub-сессию…");
+  checkGithubSession().then(user=>{
+    if(!supportDialog.open)return;
+    if(user)runSupportActions();
+    else setSupportStatus("Один вход через GitHub — затем действие выполнится автоматически.");
+  });
 }
-let supportRepoName="";
+async function runSupportActions(){
+  if(!authSession){setSupportAccount(null);setSupportStatus("Сначала войди через GitHub.");return;}
+  supportConnect.disabled=true;
+  const previousLabel=supportConnect.textContent;
+  setSupportStatus("Выполняю выбранное действие на GitHub…");
+  try{
+    const result=await authApi("/api/actions",{method:"POST",body:{action:supportAction,repo:supportRepoName}});
+    setSupportAccount(result.user);
+    const messages=(result.results||[]).map(item=>(item.ok?"✓ ":"× ")+item.message);
+    setSupportStatus("Аккаунт: @"+(result.user?.login||"GitHub")+"\n"+messages.join("\n")+(result.successCount?"\n\nГотово — спасибо за поддержку!":"\n\nНе удалось выполнить действия. Проверь разрешения приложения."));
+    if(result.successCount)starfallBurst(supportAction==="all"?42:24);
+  }catch(error){
+    if(error.status===401){
+      authSession="";sessionStorage.removeItem(AUTH_SESSION_KEY);setSupportAccount(null);
+      setSupportStatus("GitHub-сессия истекла. Нажми «Войти через GitHub» ещё раз.");
+    }else{
+      setSupportStatus("Ошибка: "+error.message);
+    }
+  }finally{supportConnect.disabled=false;supportConnect.textContent=previousLabel;}
+}
+supportConnect.addEventListener("click",beginGithubLogin);
+supportLogout.addEventListener("click",async()=>{
+  try{if(authSession)await authApi("/api/logout",{method:"POST"});}catch{}
+  authSession="";sessionStorage.removeItem(AUTH_SESSION_KEY);setSupportAccount(null);
+  setSupportStatus("Ты вышел из GitHub на этом сайте.");
+});
+document.getElementById("gh-dialog-close").addEventListener("click",()=>supportDialog.close());
+document.getElementById("gh-dialog-done").addEventListener("click",()=>supportDialog.close());
+supportDialog.addEventListener("click",event=>{if(event.target===supportDialog)supportDialog.close();});
 document.getElementById("project-grid").addEventListener("click",event=>{
   const button=event.target.closest("[data-gh-action][data-gh-repo]");
   if(!button)return;
   event.preventDefault();event.stopPropagation();
   openSupportDialog(button.dataset.ghAction,button.dataset.ghRepo);
 });
-document.getElementById("gh-dialog-close").addEventListener("click",()=>supportDialog.close());
-supportDialog.addEventListener("click",event=>{if(event.target===supportDialog)supportDialog.close();});
-supportDisconnect.addEventListener("click",()=>{
-  sessionStorage.removeItem(SUPPORT_TOKEN_KEY);supportTokenInput.value="";
-  supportTokenInput.hidden=false;document.getElementById("gh-token-label").hidden=false;
-  document.querySelector(".gh-token-link").hidden=false;supportDisconnect.hidden=true;
-  supportRunButton.textContent="ПОДКЛЮЧИТЬ И ВЫПОЛНИТЬ";
-  setSupportStatus("GitHub-аккаунт отключён для этой вкладки.");
-});
-async function githubSupportRequest(path,token,options={}){
-  const response=await fetch("https://api.github.com/"+path,{
-    method:options.method||"GET",
-    headers:{
-      "Accept":"application/vnd.github+json",
-      "Authorization":"Bearer "+token,
-      "X-GitHub-Api-Version":"2022-11-28",
-      ...(options.body?{"Content-Type":"application/json"}:{})
-    },
-    ...(options.body?{body:options.body}:{})
-  });
-  const payload=response.status===204?null:await response.json().catch(()=>null);
-  if(response.status===404&&options.allow404)return null;
-  if(!response.ok){
-    const error=new Error(payload?.message||("GitHub API error "+response.status));
-    error.status=response.status;throw error;
-  }
-  return payload;
-}
-async function doSupportAction(action,token,user,repo){
-  const owner="zmlsaggg",fullName=(owner+"/"+repo).toLowerCase();
-  if(action==="star"){
-    await githubSupportRequest("user/starred/"+owner+"/"+repo,token,{method:"PUT"});
-    return "★ Star поставлен";
-  }
-  if(action==="watch"){
-    await githubSupportRequest("repos/"+owner+"/"+repo+"/subscription",token,{method:"PUT",body:JSON.stringify({subscribed:true,ignored:false})});
-    return "◉ Watch включён";
-  }
-  if(action==="fork"){
-    const ownRepo=await githubSupportRequest("repos/"+user.login+"/"+repo,token,{allow404:true});
-    if(ownRepo?.fork&&ownRepo.parent?.full_name?.toLowerCase()===fullName)return "⑂ Fork уже существует";
-    if(ownRepo)throw new Error("В аккаунте уже есть репозиторий с таким именем, но это не fork исходного проекта.");
-    await githubSupportRequest("repos/"+owner+"/"+repo+"/forks",token,{method:"POST",body:"{}"});
-    return "⑂ Запрос на fork принят — GitHub создаёт копию в фоне";
-  }
-  throw new Error("Неизвестное действие.");
-}
-async function runSupportActions(){
-  let token=sessionStorage.getItem(SUPPORT_TOKEN_KEY)||supportTokenInput.value.trim();
-  if(!token){setSupportStatus("Сначала вставь свой GitHub token. Нужны права public_repo и notifications.");supportTokenInput.focus();return;}
-  supportRunButton.disabled=true;setSupportStatus("Проверяю GitHub-аккаунт…");
-  try{
-    sessionStorage.setItem(SUPPORT_TOKEN_KEY,token);
-    const user=await githubSupportRequest("user",token);
-    const actions=supportAction==="all"?["star","watch","fork"]:[supportAction];
-    const results=[];let successes=0;
-    for(const action of actions){
-      const label=action==="star"?"звезду":action==="watch"?"подписку":"fork";
-      setSupportStatus("Выполняю: "+label+"…\n"+results.join("\n"));
-      try{results.push(await doSupportAction(action,token,user,supportRepoName));successes++;}
-      catch(error){
-        if(error.status===401){sessionStorage.removeItem(SUPPORT_TOKEN_KEY);throw error;}
-        results.push("Не выполнено ("+label+"): "+error.message);
-      }
+function handleGithubOAuthReturn(){
+  const hash=new URLSearchParams(location.hash.slice(1));
+  const returnedSession=hash.get("github_auth");
+  if(returnedSession){
+    authSession=returnedSession;
+    sessionStorage.setItem(AUTH_SESSION_KEY,authSession);
+    history.replaceState(null,"",location.pathname+location.search);
+    const pendingRaw=sessionStorage.getItem(PENDING_ACTION_KEY);
+    sessionStorage.removeItem(PENDING_ACTION_KEY);
+    if(pendingRaw){
+      try{const pending=JSON.parse(pendingRaw);openSupportDialog(pending.action,pending.repo);}
+      catch{openSupportDialog("all","");}
     }
-    const failed=actions.length-successes;
-    supportTokenInput.value="";
-    const hasToken=Boolean(sessionStorage.getItem(SUPPORT_TOKEN_KEY));
-    supportTokenInput.hidden=hasToken;document.getElementById("gh-token-label").hidden=hasToken;
-    document.querySelector(".gh-token-link").hidden=hasToken;supportDisconnect.hidden=!hasToken;
-    supportRunButton.textContent=hasToken?"ВЫПОЛНИТЬ ЕЩЁ":"ПОДКЛЮЧИТЬ И ВЫПОЛНИТЬ";
-    setSupportStatus("Аккаунт: @"+user.login+"\n"+results.join("\n")+(failed?"\n\nЧасть действий не завершилась. Проверь разрешения токена.":"\n\nГотово — спасибо за поддержку!"));
-    if(successes)starfallBurst(supportAction==="all"?42:24);
-  }catch(error){
-    if(error.status===401)sessionStorage.removeItem(SUPPORT_TOKEN_KEY);
-    setSupportStatus("Ошибка: "+error.message+(error.status===401?"\nТокен неверный или отозван — подключи новый.":error.status===403?"\nПроверь, что это classic token с public_repo и notifications.":""));
-  }finally{supportRunButton.disabled=false;}
+  }
+  const query=new URLSearchParams(location.search);
+  const authError=query.get("github_auth_error");
+  if(authError){
+    history.replaceState(null,"",location.pathname+location.hash);
+    supportDialog.showModal();setSupportAccount(null);
+    setSupportStatus("GitHub не завершил авторизацию: "+authError);
+  }
 }
-supportRunButton.addEventListener("click",runSupportActions);
+handleGithubOAuthReturn();
 function starfallBurst(amount=38){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
@@ -348,39 +370,13 @@ function starfallBurst(amount=38){
   function resizeStarfall(){width=innerWidth;height=innerHeight;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+"px";canvas.style.height=height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);}
   resizeStarfall();
   const colors=["#e9ddff","#d7c4ff","#f4c8e3","#ffffff","#b8a8ff"];
-  const particles=Array.from({length:amount},(_,i)=>({
-    x:Math.random()*width,y:-Math.random()*height*.65,
-    vx:(Math.random()-.5)*.8,vy:.85+Math.random()*1.25,
-    size:1.5+Math.random()*2.5,tail:18+Math.random()*48,
-    life:220+Math.random()*100,age:0,rotation:Math.random()*6.28,
-    spin:(Math.random()-.5)*.018,color:colors[i%colors.length],
-    comet:Math.random()<.58
-  }));
-  function drawStar(x,y,r,rotation){
-    ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.beginPath();
-    ctx.moveTo(0,-r*1.8);ctx.quadraticCurveTo(r*.25,-r*.25,r*1.6,0);
-    ctx.quadraticCurveTo(r*.25,r*.25,0,r*1.8);
-    ctx.quadraticCurveTo(-r*.25,r*.25,-r*1.6,0);
-    ctx.quadraticCurveTo(-r*.25,-r*.25,0,-r*1.8);ctx.closePath();ctx.fill();ctx.restore();
-  }
+  const particles=Array.from({length:amount},(_,i)=>({x:Math.random()*width,y:-Math.random()*height*.65,vx:(Math.random()-.5)*.8,vy:.85+Math.random()*1.25,size:1.5+Math.random()*2.5,tail:18+Math.random()*48,life:220+Math.random()*100,age:0,rotation:Math.random()*6.28,spin:(Math.random()-.5)*.018,color:colors[i%colors.length],comet:Math.random()<.58}));
+  function drawStar(x,y,r,rotation){ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.beginPath();ctx.moveTo(0,-r*1.8);ctx.quadraticCurveTo(r*.25,-r*.25,r*1.6,0);ctx.quadraticCurveTo(r*.25,r*.25,0,r*1.8);ctx.quadraticCurveTo(-r*.25,r*.25,-r*1.6,0);ctx.quadraticCurveTo(-r*.25,-r*.25,0,-r*1.8);ctx.closePath();ctx.fill();ctx.restore();}
   function tick(){
-    ctx.clearRect(0,0,width,height);
-    let alive=0;
-    for(const p of particles){
-      p.age++;if(p.age>p.life||p.y>height+80)continue;alive++;
-      p.x+=p.vx;p.y+=p.vy;p.rotation+=p.spin;
-      const fade=Math.min(1,p.age/24,(p.life-p.age)/55);
-      ctx.save();ctx.globalAlpha=Math.max(0,fade)*.78;ctx.fillStyle=p.color;ctx.strokeStyle=p.color;
-      if(p.comet){
-        const gradient=ctx.createLinearGradient(p.x,p.y-p.tail,p.x,p.y);
-        gradient.addColorStop(0,"rgba(255,255,255,0)");gradient.addColorStop(1,p.color);
-        ctx.strokeStyle=gradient;ctx.lineWidth=p.size*.72;ctx.beginPath();ctx.moveTo(p.x-p.vx*5,p.y-p.tail);ctx.lineTo(p.x,p.y);ctx.stroke();
-        ctx.shadowColor=p.color;ctx.shadowBlur=12;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
-      }else{
-        ctx.shadowColor=p.color;ctx.shadowBlur=12;drawStar(p.x,p.y,p.size,p.rotation);
-      }
-      ctx.restore();
-    }
+    ctx.clearRect(0,0,width,height);let alive=0;
+    for(const p of particles){p.age++;if(p.age>p.life||p.y>height+80)continue;alive++;p.x+=p.vx;p.y+=p.vy;p.rotation+=p.spin;const fade=Math.min(1,p.age/24,(p.life-p.age)/55);ctx.save();ctx.globalAlpha=Math.max(0,fade)*.78;ctx.fillStyle=p.color;ctx.strokeStyle=p.color;
+      if(p.comet){const gradient=ctx.createLinearGradient(p.x,p.y-p.tail,p.x,p.y);gradient.addColorStop(0,"rgba(255,255,255,0)");gradient.addColorStop(1,p.color);ctx.strokeStyle=gradient;ctx.lineWidth=p.size*.72;ctx.beginPath();ctx.moveTo(p.x-p.vx*5,p.y-p.tail);ctx.lineTo(p.x,p.y);ctx.stroke();ctx.shadowColor=p.color;ctx.shadowBlur=12;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();}
+      else{ctx.shadowColor=p.color;ctx.shadowBlur=12;drawStar(p.x,p.y,p.size,p.rotation);}ctx.restore();}
     frame++;if(alive&&frame<340)requestAnimationFrame(tick);else canvas.remove();
   }
   requestAnimationFrame(tick);

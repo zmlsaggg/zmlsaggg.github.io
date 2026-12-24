@@ -1,0 +1,64 @@
+name: Validate portfolio GitHub auth
+
+on:
+  pull_request:
+    paths:
+      - "backend/worker.js"
+      - "auth-config.js"
+      - "index.html"
+      - ".github/workflows/validate-portfolio-auth.yml"
+  push:
+    branches: [main]
+    paths:
+      - "backend/worker.js"
+      - "auth-config.js"
+      - "index.html"
+      - ".github/workflows/validate-portfolio-auth.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check Worker syntax
+        run: node --check backend/worker.js
+
+      - name: Check public auth config syntax
+        run: node --check auth-config.js
+
+      - name: Check inline scripts in the static page
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+          import subprocess
+          import tempfile
+
+          html = pathlib.Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", html, flags=re.I | re.S)
+          checked = 0
+
+          for index, script in enumerate(scripts):
+              if not script.strip():
+                  continue
+              with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as handle:
+                  handle.write(script)
+                  script_path = handle.name
+              subprocess.run(["node", "--check", script_path], check=True)
+              checked += 1
+
+          if checked == 0:
+              raise SystemExit("No inline scripts found to check.")
+
+          print(f"Syntax OK: {checked} inline script(s).")
+          PY

@@ -1,0 +1,12 @@
+name = "zmlsaggg-portfolio-github-auth"
+main = "backend/worker.js"
+compatibility_date = "2026-12-24"
+
+[vars]
+SITE_ORIGIN = "https://zmlsaggg.github.io"
+GITHUB_CLIENT_ID = "REPLACE_WITH_GITHUB_OAUTH_CLIENT_ID"
+SESSION_TTL_SECONDS = "2592000"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "REPLACE_WITH_CLOUDFLARE_KV_NAMESPACE_ID"
