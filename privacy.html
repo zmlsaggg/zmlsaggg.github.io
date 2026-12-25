@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09070d">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="Privacy Policy for 3rad, a browser for Android and Windows.">
+  <title>Privacy Policy — 3rad</title>
+  <style>
+    :root{color-scheme:dark;--bg:#09070d;--panel:#111018;--line:#ffffff18;--muted:#aaa4b5;--text:#f7f3ff;--violet:#c3afff;--pink:#ffafd0}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#7f54d52b,transparent 42%),var(--bg);color:var(--text);font:15px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--violet);text-underline-offset:3px}
+    a:hover{color:#fff}
+    .wrap{width:min(820px,calc(100% - 36px));margin:0 auto}
+    header{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:12px}
+    header a{color:#ddd2ff;text-decoration:none}
+    .brand{font-weight:800;letter-spacing:-.4px;color:#fff}
+    main{padding:58px 0 78px}
+    .eyebrow{font:10px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:2px;color:var(--pink);text-transform:uppercase}
+    h1{font-size:clamp(36px,7vw,54px);line-height:1.04;letter-spacing:-2px;margin:14px 0}
+    .updated{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);margin:0 0 30px}
+    .intro{padding:20px 22px;border:1px solid #b5a0ff3b;border-radius:17px;background:linear-gradient(140deg,#b5a0ff12,#ffffff04);color:#e8e0f5}
+    section{margin-top:34px}
+    h2{font-size:19px;letter-spacing:-.4px;margin:0 0 10px}
+    p{margin:9px 0;color:#d0cad7}
+    ul{padding-left:22px;color:#d0cad7}
+    li{margin:7px 0}
+    code{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;background:#ffffff0b;border:1px solid var(--line);border-radius:5px;padding:2px 5px;overflow-wrap:anywhere}
+    .note{padding:15px 17px;border-left:2px solid var(--violet);background:#ffffff06;border-radius:0 11px 11px 0}
+    footer{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#827b8c;font:10px ui-monospace,SFMono-Regular,Consolas,monospace}
+    @media(max-width:600px){main{padding-top:38px}h1{letter-spacing:-1.3px}.intro{padding:17px}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="/">zmlsaggg.</a>
+    <a href="/">BACK TO HOME ↗</a>
+  </header>
+
+  <main class="wrap">
+    <div class="eyebrow">3rad · Privacy & data</div>
+    <h1>Privacy Policy for 3rad</h1>
+    <p class="updated"><strong>Last updated:</strong> December 25, 2026</p>
+
+    <div class="intro">
+      3rad is a browser application for Android and Windows developed by zmlsaggg. This policy explains what information the browser stores on your device, what is included when you explicitly use cross-device sync, and how Google Drive access works.
+    </div>
+
+    <section>
+      <h2>1. Information stored on your device</h2>
+      <p>Depending on the features you use, 3rad stores browser preferences, open-tab/session information, browsing history, bookmarks, download-list metadata, website cookies and site data, and passwords that you explicitly choose to save. Downloaded files are saved to your device's Downloads location.</p>
+      <p>Website cookies and site storage are managed by the embedded browser engine. They can include sign-in sessions and other information created by websites you visit. You can clear browser data using the controls provided by the application or your device's app settings.</p>
+      <p>Saved passwords are protected by platform-backed local encryption: Android uses a key stored through Android Keystore-backed secure storage, and Windows uses Windows DPAPI. The application stores browser data in its own application data area; it does not read other apps' private browser databases.</p>
+    </section>
+
+    <section>
+      <h2>2. Google account data and permissions</h2>
+      <p>Cloud synchronization is optional and is started by you from the browser's Sync control or Settings. When you enable it on Android, 3rad uses Google Play services to request the Google Drive scope:</p>
+      <ul>
+        <li><code>https://www.googleapis.com/auth/drive.appdata</code> — access to the application's dedicated hidden <code>appDataFolder</code> in your own Google Drive.</li>
+      </ul>
+      <p>This is the Google Drive application-data scope. It allows 3rad to create, list, read, and update its own sync files in that hidden area. It does not grant 3rad access to your ordinary Drive files, photos, documents, or folders. The app-data folder is separate from the files shown in the normal Drive file list. See <a href="https://developers.google.com/workspace/drive/api/guides/appdata" rel="noreferrer">Google's documentation for the application data folder</a>.</p>
+    </section>
+
+    <section>
+      <h2>3. What cloud synchronization contains</h2>
+      <p>When you start sync, 3rad prepares a synchronization package that can contain:</p>
+      <ul>
+        <li>Browsing history entries (page URLs, titles, and visit timestamps);</li>
+        <li>Saved website credentials (site host, username, password, display name, and update timestamp);</li>
+        <li>Bookmarks (title, URL, update timestamp, and deletion markers);</li>
+        <li>Cookies exported by the browser for URLs represented in the local browsing history and the current page, where the platform exposes them.</li>
+      </ul>
+      <p>On Android, the system WebView does not expose every original cookie attribute. Cookie transfer is therefore best-effort; some websites may ask you to sign in again after synchronization. 3rad does not currently synchronize browser settings or download files.</p>
+    </section>
+
+    <section>
+      <h2>4. Encryption and transmission</h2>
+      <p>Before sync data is uploaded, 3rad encrypts the package on your device using AES-256-GCM. A key is derived from the master password you enter for sync using PBKDF2-HMAC-SHA-256 with a random salt. You must use the same master password on each device that shares the sync data.</p>
+      <p>The encrypted files are sent directly from the application to the Google Drive API and stored in the hidden <code>appDataFolder</code>, under names such as <code>sync.bin</code> and a device-specific <code>sync-….bin</code>. The developer does not operate a server that receives the sync package or its master password. Google processes the authorization request and stores the encrypted files under Google's own terms and privacy policy.</p>
+      <p>On Android, Google Play services provides the Drive access token for the sync operation. 3rad does not send your Google password to the developer. The application does not use a developer-operated account system for browser sync.</p>
+    </section>
+
+    <section>
+      <h2>5. Websites, search providers, and third parties</h2>
+      <p>When you browse or search, your device connects directly to the website or search provider you choose. Those services may receive your IP address, request details, cookies, and other information according to their own policies. 3rad's tracking-protection controls can block known tracker domains, but they cannot guarantee that every site or third party is prevented from collecting information.</p>
+      <p>The mobile application uses the platform's WebView engine and Google Play services for Android authorization. Their providers may process diagnostics or service information under their own privacy policies. This policy does not cover data independently collected by websites, Google, Microsoft, device manufacturers, or your operating system.</p>
+    </section>
+
+    <section>
+      <h2>6. Retention, deletion, and revoking Google access</h2>
+      <p>Local browser information remains on your device until you clear it, remove the relevant saved entries, or uninstall the application (subject to your operating system's data-retention and backup behavior).</p>
+      <p>Cloud sync files remain in your Google account's hidden application-data area until they are deleted there or the app's application-data folder is removed. Revoking Google's permission stops 3rad from obtaining new access, but revocation alone should not be treated as confirmation that existing cloud files have been deleted. Google documents that users can remove an application's data folder from Drive's app management controls.</p>
+      <ul>
+        <li><a href="https://myaccount.google.com/permissions" rel="noreferrer">Review or revoke 3rad's access in your Google Account</a>.</li>
+        <li><a href="https://developers.google.com/workspace/drive/api/guides/appdata" rel="noreferrer">Google Drive app-data folder: management and deletion information</a>.</li>
+      </ul>
+      <p>After revoking access, 3rad cannot perform another Google Drive sync until you authorize it again.</p>
+    </section>
+
+    <section>
+      <h2>7. Children's privacy</h2>
+      <p>3rad is a general-purpose browser and is not designed specifically for children. Parents and guardians should supervise browser use and the websites accessed through it.</p>
+    </section>
+
+    <section>
+      <h2>8. Changes to this policy</h2>
+      <p>This page may be updated when application features, data handling, or legal requirements change. The date at the top indicates the latest revision published here.</p>
+    </section>
+
+    <section>
+      <h2>9. Contact</h2>
+      <p>For privacy questions or requests concerning 3rad, contact the developer through <a href="https://github.com/zmlsaggg/3rad/issues" rel="noreferrer">the 3rad GitHub issue tracker</a> or the <a href="https://github.com/zmlsaggg" rel="noreferrer">developer's GitHub profile</a>. Do not post passwords, access tokens, or private browser data in public issues.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 ZMLSAGGG</span>
+    <span><a href="/">HOME</a> · <a href="https://github.com/zmlsaggg/3rad" rel="noreferrer">3RAD ON GITHUB</a></span>
+  </footer>
+</body>
+</html>
