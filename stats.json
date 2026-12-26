@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T00:06:55.700Z",
+  "updated_at": "2026-12-26T06:00:07.966Z",
   "window_days": 14,
   "repositories": {
     "musicunique": {
@@ -8,12 +8,12 @@
       "watchers_count": 0,
       "pushed_at": "2026-12-12T21:24:12Z",
       "views": {
-        "count": 5,
-        "uniques": 1
+        "count": 0,
+        "uniques": 0
       },
       "clones": {
-        "count": 347,
-        "uniques": 135
+        "count": 280,
+        "uniques": 125
       },
       "traffic_error": null
     },
@@ -23,12 +23,12 @@
       "watchers_count": 0,
       "pushed_at": "2026-12-20T20:18:42Z",
       "views": {
-        "count": 279,
-        "uniques": 5
+        "count": 284,
+        "uniques": 8
       },
       "clones": {
-        "count": 4913,
-        "uniques": 980
+        "count": 5268,
+        "uniques": 988
       },
       "traffic_error": null
     },
@@ -87,8 +87,8 @@
         "uniques": 1
       },
       "clones": {
-        "count": 17,
-        "uniques": 14
+        "count": 18,
+        "uniques": 15
       },
       "traffic_error": null
     },
@@ -117,7 +117,7 @@
         "uniques": 0
       },
       "clones": {
-        "count": 18,
+        "count": 16,
         "uniques": 15
       },
       "traffic_error": null
@@ -143,7 +143,7 @@
       "watchers_count": 0,
       "pushed_at": "2026-12-21T13:15:12Z",
       "views": {
-        "count": 27,
+        "count": 26,
         "uniques": 1
       },
       "clones": {
@@ -159,7 +159,7 @@
       "pushed_at": "2025-02-04T04:25:35Z",
       "views": null,
       "clones": null,
-      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-repository-clones\",\"status\":\"403\"}"
+      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-page-views\",\"status\":\"403\"}"
     },
     "FunBun": {
       "stargazers_count": 0,
@@ -167,12 +167,12 @@
       "watchers_count": 0,
       "pushed_at": "2026-12-18T13:18:09Z",
       "views": {
-        "count": 106,
+        "count": 104,
         "uniques": 52
       },
       "clones": {
-        "count": 792,
-        "uniques": 162
+        "count": 695,
+        "uniques": 130
       },
       "traffic_error": null
     },
@@ -183,7 +183,7 @@
       "pushed_at": "2026-12-26T00:03:25Z",
       "views": null,
       "clones": null,
-      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-repository-clones\",\"status\":\"403\"}"
+      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-page-views\",\"status\":\"403\"}"
     },
     "NyxExtended": {
       "stargazers_count": 1,
@@ -201,7 +201,7 @@
       "pushed_at": "2026-12-25T23:26:55Z",
       "views": null,
       "clones": null,
-      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-page-views\",\"status\":\"403\"}"
+      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-repository-clones\",\"status\":\"403\"}"
     },
     "vpn": {
       "stargazers_count": 0,
@@ -216,7 +216,7 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "watchers_count": 0,
-      "pushed_at": "2026-12-25T20:59:41Z",
+      "pushed_at": "2026-12-26T00:57:13Z",
       "views": null,
       "clones": null,
       "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-repository-clones\",\"status\":\"403\"}"
