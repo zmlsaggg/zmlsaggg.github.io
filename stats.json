@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T06:00:07.966Z",
+  "updated_at": "2026-12-26T13:15:11.568Z",
   "window_days": 14,
   "repositories": {
     "musicunique": {
@@ -38,12 +38,12 @@
       "watchers_count": 0,
       "pushed_at": "2026-12-12T21:24:10Z",
       "views": {
-        "count": 7,
-        "uniques": 1
+        "count": 0,
+        "uniques": 0
       },
       "clones": {
-        "count": 174,
-        "uniques": 90
+        "count": 138,
+        "uniques": 80
       },
       "traffic_error": null
     },
@@ -51,14 +51,14 @@
       "stargazers_count": 16,
       "forks_count": 3,
       "watchers_count": 1,
-      "pushed_at": "2026-12-25T11:36:37Z",
+      "pushed_at": "2026-12-26T11:02:36Z",
       "views": {
-        "count": 49,
+        "count": 39,
         "uniques": 5
       },
       "clones": {
-        "count": 920,
-        "uniques": 191
+        "count": 743,
+        "uniques": 177
       },
       "traffic_error": null
     },
@@ -66,14 +66,14 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "watchers_count": 0,
-      "pushed_at": "2026-12-25T11:47:06Z",
+      "pushed_at": "2026-12-26T11:13:24Z",
       "views": {
-        "count": 51,
+        "count": 26,
         "uniques": 8
       },
       "clones": {
-        "count": 2891,
-        "uniques": 660
+        "count": 2292,
+        "uniques": 563
       },
       "traffic_error": null
     },
@@ -102,8 +102,8 @@
         "uniques": 1
       },
       "clones": {
-        "count": 28,
-        "uniques": 18
+        "count": 26,
+        "uniques": 17
       },
       "traffic_error": null
     },
@@ -132,8 +132,8 @@
         "uniques": 0
       },
       "clones": {
-        "count": 9,
-        "uniques": 9
+        "count": 8,
+        "uniques": 8
       },
       "traffic_error": null
     },
@@ -159,7 +159,7 @@
       "pushed_at": "2025-02-04T04:25:35Z",
       "views": null,
       "clones": null,
-      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-page-views\",\"status\":\"403\"}"
+      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-repository-clones\",\"status\":\"403\"}"
     },
     "FunBun": {
       "stargazers_count": 0,
@@ -183,7 +183,7 @@
       "pushed_at": "2026-12-26T00:03:25Z",
       "views": null,
       "clones": null,
-      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-page-views\",\"status\":\"403\"}"
+      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-repository-clones\",\"status\":\"403\"}"
     },
     "NyxExtended": {
       "stargazers_count": 1,
@@ -198,10 +198,10 @@
       "stargazers_count": 4,
       "forks_count": 0,
       "watchers_count": 0,
-      "pushed_at": "2026-12-25T23:26:55Z",
+      "pushed_at": "2026-12-26T13:14:46Z",
       "views": null,
       "clones": null,
-      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-repository-clones\",\"status\":\"403\"}"
+      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-page-views\",\"status\":\"403\"}"
     },
     "vpn": {
       "stargazers_count": 0,
@@ -216,10 +216,10 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "watchers_count": 0,
-      "pushed_at": "2026-12-26T00:57:13Z",
+      "pushed_at": "2026-12-26T06:55:34Z",
       "views": null,
       "clones": null,
-      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-repository-clones\",\"status\":\"403\"}"
+      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-page-views\",\"status\":\"403\"}"
     }
   }
 }
