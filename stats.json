@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T22:11:55.521Z",
+  "updated_at": "2026-12-31T02:48:00.010Z",
   "window_days": 14,
   "repositories": {
     "musicunique": {
@@ -159,7 +159,7 @@
       "pushed_at": "2025-02-04T04:25:35Z",
       "views": null,
       "clones": null,
-      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-repository-clones\",\"status\":\"403\"}"
+      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-page-views\",\"status\":\"403\"}"
     },
     "FunBun": {
       "stargazers_count": 0,
@@ -195,13 +195,13 @@
       "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-page-views\",\"status\":\"403\"}"
     },
     "3rad": {
-      "stargazers_count": 3,
+      "stargazers_count": 2,
       "forks_count": 0,
       "watchers_count": 0,
       "pushed_at": "2026-12-30T21:08:31Z",
       "views": null,
       "clones": null,
-      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-page-views\",\"status\":\"403\"}"
+      "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-repository-clones\",\"status\":\"403\"}"
     },
     "vpn": {
       "stargazers_count": 0,
@@ -216,7 +216,7 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "watchers_count": 0,
-      "pushed_at": "2026-12-30T21:38:21Z",
+      "pushed_at": "2026-12-31T01:55:25Z",
       "views": null,
       "clones": null,
       "traffic_error": "403 Forbidden: {\"message\":\"Resource not accessible by personal access token\",\"documentation_url\":\"https://docs.github.com/rest/metrics/traffic#get-repository-clones\",\"status\":\"403\"}"
